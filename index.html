@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safwan Rashid hardware work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121312);--ink:light-dark(#141414,#ededea);--mute:light-dark(#585854,#a6a6a0);--plane:light-dark(#eceae5,#1c1d1b);--line:light-dark(#d6d5d0,#30312e);--cu:light-dark(#b0571f,#e08a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--cu);text-underline-offset:3px}a:hover{color:var(--cu)}a:focus-visible,input:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
+h1,h2,h3{font-weight:500;line-height:1.08;margin:0}p{margin:0 0 12px;max-width:62ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}.wrap{max-width:1180px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}nav b{font-weight:700;margin-right:auto}
+nav a{text-decoration:none;color:var(--mute);padding:8px 0}
+</style>
+<nav><div class="wrap"><b>Safwan Rashid</b><a href="#projects">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero h1{font-size:clamp(36px,6vw,56px);max-width:18ch}
+.hero p{color:var(--mute);font-size:18px;margin-top:16px}
+</style>
+<header class="band hero"><div class="wrap">
+<h1>Audio and RF hardware.</h1>
+<p>Boards, filters and signal chains, designed and then measured. Electronic Materials Engineering at UCLA, class of 2028.</p>
+</div></header>
+
+<style>
+.grp{border-top:1px solid var(--line)}
+.grp>.wrap>h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);padding-block:clamp(28px,4vw,48px);border-bottom:1px solid var(--line);align-items:center}
+.panel:last-child{border-bottom:0}
+.panel .meta{color:var(--mute);font-size:14px;margin:8px 0 14px}
+.panel h3{font-size:clamp(24px,3vw,30px)}
+.tag{display:inline-block;font-size:13px;padding:1px 10px;border-radius:99px;background:var(--cu);color:#fff;margin-left:8px;vertical-align:4px}
+.figs{display:flex;flex-wrap:wrap;gap:10px 32px;margin:6px 0 14px}
+.figs b{display:block;font-size:28px;font-weight:500;color:var(--cu);line-height:1.1}
+.figs span{font-size:14px;color:var(--mute)}
+.tl{font-size:14px;color:var(--mute)}
+.fig{background:var(--plane);border-radius:4px;padding:16px;margin:0}
+.fig svg{display:block;width:100%;height:auto}
+.fig text{font-family:"Hanken Grotesk",sans-serif;fill:var(--ink)}
+.fig .m{fill:var(--mute)}
+.fig .ln{stroke:var(--ink);fill:none;stroke-width:1.5}
+.fig .bx{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+.fig .cu{fill:var(--cu)}.fig .cus{stroke:var(--cu);fill:none;stroke-width:2}
+.fig figcaption{color:var(--mute);font-size:14px;margin-top:10px}
+.hot{cursor:pointer;outline:none;transition:opacity .15s}#pcb.has-sel .hot:not(.sel){opacity:.4}.hot.sel rect[fill^=url]{stroke:#fff;stroke-width:.4}.hot:focus-visible rect[fill^=url]{stroke:#fff;stroke-width:.6}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.seg button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:none;color:inherit;font:inherit;font-size:14px;border-radius:99px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#pinfo{margin-top:12px;min-height:5.2em;font-size:14px}#pinfo b{display:block;font-size:16px}#pinfo span{color:var(--mute)}
+sub{font-size:.75em}
+.tools{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:6px;max-width:62ch}
+.tools summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-weight:500}
+.tools summary::-webkit-details-marker{display:none}.tools summary::after{content:"+";font-size:22px;color:var(--cu)}.tools[open] summary::after{content:"−"}
+.tools ul{margin:0 0 14px;padding-left:20px;color:var(--mute)}.tools li{margin-bottom:4px}
+@media(max-width:820px){.panel{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band grp" id="projects"><div class="wrap">
+<h2>Projects</h2>
+
+<article class="panel">
+<div>
+<h3>ADS-B front-end bandpass filter</h3>
+<div class="meta">Aug – Oct 2026 · RF design</div>
+<p>A cheap RTL-SDR gets swamped by FM and cellular signals. I swept 50–1700 MHz to map the interference, then compared sweeps at two tuner gains to show the front end was compressing. That measurement set the spec for a 3rd-order Chebyshev filter made of three parallel-coupled λ/2 microstrip resonators, which I tuned with EM simulation and checked on a NanoVNA.</p>
+<div class="figs"><div><b>+43.7 dB</b><span>out-of-band signals above the noise floor</span></div><div><b>10.3 dB</b><span>front-end compression</span></div></div>
+<details class="tools"><summary>Tools I used</summary><ul><li>KiCad for the board layout</li><li>Qucs-S for EM simulation of the coupled lines</li><li>rtl_power on Linux for the spectrum sweeps</li><li>Python for the survey and gain analysis</li><li>NanoVNA to check the passband</li></ul></details><p style="margin-top:10px"><a href="https://github.com/safwanrashid1/Filter-Design-for-ADS-B-signals-from-Budget-Software-Defined-Radio">See it on GitHub</a></p>
+</div>
+<figure class="fig">
+<svg id="pcb" viewBox="-10 -7 190 50" role="group" aria-label="Filter board drawn from its Gerber files. Select a part for details.">
+<defs><linearGradient id="gcu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6a573"/><stop offset="1" stop-color="#b3602c"/></linearGradient>
+<linearGradient id="gau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eadb9e"/><stop offset="1" stop-color="#a98f48"/></linearGradient></defs>
+<rect x="1" y="1.4" width="170" height="36" rx=".8" fill="#000" opacity=".16"/>
+<rect x="0" y="0" width="170" height="36" rx=".6" fill="#1f3a2e"/>
+<g id="ptop"><g class="hot" tabindex="0" role="button" aria-label="Input feed" data-k="fin"><rect x="0.0" y="6.023" width="47.319" height="5.42" fill="transparent"/><rect x="0.0" y="7.223" width="8.926" height="3.02" fill="url(#gcu)"/><rect x="8.916" y="7.439" width="38.403" height="2.588" fill="url(#gcu)"/></g><g class="hot" tabindex="0" role="button" aria-label="Resonator 1" data-k="r1"><rect x="8.926" y="9.206000000000001" width="76.074" height="5.422" fill="transparent"/><rect x="8.926" y="10.623" width="38.393" height="2.589" fill="url(#gcu)"/><rect x="47.319" y="10.406" width="37.681" height="3.022" fill="url(#gcu)"/></g><g class="hot" tabindex="0" role="button" aria-label="Resonator 2" data-k="r2"><rect x="47.319" y="15.289000000000001" width="75.362" height="5.422" fill="transparent"/><rect x="47.319" y="16.489" width="75.362" height="3.022" fill="url(#gcu)"/></g><g class="hot" tabindex="0" role="button" aria-label="Resonator 3" data-k="r3"><rect x="85.0" y="21.372" width="76.074" height="5.422" fill="transparent"/><rect x="85.0" y="22.572" width="37.681" height="3.022" fill="url(#gcu)"/><rect x="122.681" y="22.788" width="38.393" height="2.589" fill="url(#gcu)"/></g><g class="hot" tabindex="0" role="button" aria-label="Output feed" data-k="fout"><rect x="122.681" y="24.557000000000002" width="47.319" height="5.42" fill="transparent"/><rect x="122.681" y="25.972" width="38.403" height="2.589" fill="url(#gcu)"/><rect x="161.074" y="25.757" width="8.926" height="3.02" fill="url(#gcu)"/></g><g class="hot" tabindex="0" role="button" aria-label="Input connector" data-k="j1"><rect x="-6" y="5.53" width="6.2" height="6.4" rx=".5" fill="url(#gau)"/><rect x="-8.6" y="7.13" width="2.8" height="3.2" rx=".4" fill="#8a7436"/><rect x="0.0" y="7.983" width="5.08" height="1.5" fill="url(#gau)"/><rect x="0.0" y="12.233" width="5.08" height="1.5" fill="url(#gau)"/><rect x="0.0" y="3.733" width="5.08" height="1.5" fill="url(#gau)"/><circle cx="2.5" cy="4.483" r=".4" fill="#c9a85a"/><circle cx="2.5" cy="4.483" r=".2" fill="#0d1a14"/><circle cx="2.5" cy="12.983" r=".4" fill="#c9a85a"/><circle cx="2.5" cy="12.983" r=".2" fill="#0d1a14"/><circle cx="4.3" cy="4.483" r=".4" fill="#c9a85a"/><circle cx="4.3" cy="4.483" r=".2" fill="#0d1a14"/><circle cx="4.3" cy="12.983" r=".4" fill="#c9a85a"/><circle cx="4.3" cy="12.983" r=".2" fill="#0d1a14"/></g><g class="hot" tabindex="0" role="button" aria-label="Output connector" data-k="j2"><rect x="169.8" y="24.07" width="6.2" height="6.4" rx=".5" fill="url(#gau)"/><rect x="175.8" y="25.67" width="2.8" height="3.2" rx=".4" fill="#8a7436"/><rect x="164.92" y="26.517" width="5.08" height="1.5" fill="url(#gau)"/><rect x="164.92" y="22.267" width="5.08" height="1.5" fill="url(#gau)"/><rect x="164.92" y="30.767" width="5.08" height="1.5" fill="url(#gau)"/><circle cx="165.7" cy="23.017" r=".4" fill="#c9a85a"/><circle cx="165.7" cy="23.017" r=".2" fill="#0d1a14"/><circle cx="165.7" cy="31.517" r=".4" fill="#c9a85a"/><circle cx="165.7" cy="31.517" r=".2" fill="#0d1a14"/><circle cx="167.5" cy="23.017" r=".4" fill="#c9a85a"/><circle cx="167.5" cy="23.017" r=".2" fill="#0d1a14"/><circle cx="167.5" cy="31.517" r=".4" fill="#c9a85a"/><circle cx="167.5" cy="31.517" r=".2" fill="#0d1a14"/></g></g><g id="pback" style="display:none"><rect x=".5" y=".5" width="169" height="35" rx=".4" fill="url(#gcu)"/><circle cx="2.5" cy="4.483" r=".4" fill="#c9a85a"/><circle cx="2.5" cy="4.483" r=".2" fill="#0d1a14"/><circle cx="2.5" cy="12.983" r=".4" fill="#c9a85a"/><circle cx="2.5" cy="12.983" r=".2" fill="#0d1a14"/><circle cx="4.3" cy="4.483" r=".4" fill="#c9a85a"/><circle cx="4.3" cy="4.483" r=".2" fill="#0d1a14"/><circle cx="4.3" cy="12.983" r=".4" fill="#c9a85a"/><circle cx="4.3" cy="12.983" r=".2" fill="#0d1a14"/><circle cx="165.7" cy="23.017" r=".4" fill="#c9a85a"/><circle cx="165.7" cy="23.017" r=".2" fill="#0d1a14"/><circle cx="165.7" cy="31.517" r=".4" fill="#c9a85a"/><circle cx="165.7" cy="31.517" r=".2" fill="#0d1a14"/><circle cx="167.5" cy="23.017" r=".4" fill="#c9a85a"/><circle cx="167.5" cy="23.017" r=".2" fill="#0d1a14"/><circle cx="167.5" cy="31.517" r=".4" fill="#c9a85a"/><circle cx="167.5" cy="31.517" r=".2" fill="#0d1a14"/></g>
+<text x="-9" y="-2" font-size="4.2">RF in</text><text x="179" y="41.5" font-size="4.2" text-anchor="end">RF out</text>
+</svg>
+<div class="seg"><button id="ltop" type="button" aria-pressed="true">Top copper</button><button id="lbot" type="button" aria-pressed="false">Ground plane</button></div>
+<div id="pinfo"><b>Hover or tap a part of the board.</b><span>Drawn to scale from the V1 Gerbers: 170 × 36 mm, 2 layers.</span></div>
+</figure>
+</article>
+
+<article class="panel">
+<div>
+<h3>USB DAC + headphone study<span class="tag">In progress</span></h3>
+<div class="meta">Nov 2026 – now · audio measurement</div>
+<p>Measuring a USB DAC's frequency response, distortion, noise and output impedance against a loopback baseline. The headphone is modelled as a load on the DAC's output impedance: a voltage divider. Wherever the headphone's impedance changes with frequency, the divider turns that into a change in frequency response.</p>
+<p>Drag the slider to see how much level a given output impedance costs into a 32 Ω load.</p>
+<details class="tools"><summary>Tools I used</summary><ul><li>REW for the audio measurements</li><li>Python to process the results</li><li>LTspice to model the DAC and headphone load</li></ul></details>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 520 210" role="img" aria-label="Illustration of a USB-C DAC dongle plugged into a pair of headphones">
+<g stroke="#17191a" stroke-linejoin="round" stroke-linecap="round">
+<path d="M98 112 C130 112 140 112 172 112" fill="none" stroke-width="12"/><path d="M98 112 C130 112 140 112 172 112" fill="none" stroke="#f3f2ee" stroke-width="7"/>
+<rect x="18" y="99" width="40" height="26" rx="9" fill="#cfd2d6" stroke-width="2.2"/><rect x="26" y="108" width="24" height="8" rx="4" fill="#2a2c2f" stroke="none"/>
+<rect x="54" y="90" width="46" height="44" rx="8" fill="#f3f2ee" stroke-width="2.2"/><path d="M60 96 H92" stroke="#fff" stroke-width="2.5"/>
+<ellipse cx="216" cy="146" rx="50" ry="6" fill="#000" opacity=".13" stroke="none"/>
+<rect x="170" y="84" width="92" height="56" rx="14" fill="#f3f2ee" stroke-width="2.4"/><path d="M182 91 H250" stroke="#fff" stroke-width="3"/>
+<rect x="186" y="100" width="40" height="24" rx="3" fill="#2a2c2f" stroke-width="1.4"/><g stroke="#cfd2d6" stroke-width="1.6"><path d="M192 100v-4M200 100v-4M208 100v-4M216 100v-4M192 124v4M200 124v4M208 124v4M216 124v4"/></g>
+<rect x="260" y="104" width="34" height="16" rx="3" fill="#cfd2d6" stroke-width="2"/><path d="M270 104v16M280 104v16" stroke-width="1.4"/>
+<rect x="292" y="99" width="32" height="26" rx="6" fill="#2a2c2f" stroke-width="2"/>
+<path d="M324 112 C352 112 340 190 368 186 C380 184 384 176 384 164" fill="none" stroke-width="7"/><path d="M324 112 C352 112 340 190 368 186 C380 184 384 176 384 164" fill="none" stroke="#3a3d41" stroke-width="3.5"/>
+<path d="M386 112 C386 22 476 22 476 112" fill="none" stroke-width="13"/><path d="M386 112 C386 22 476 22 476 112" fill="none" stroke="#3a3d41" stroke-width="8"/><path d="M398 70 C410 44 440 38 456 50" fill="none" stroke="#6b7077" stroke-width="2.5"/>
+<rect x="366" y="100" width="36" height="66" rx="13" fill="#2a2c2f" stroke-width="2.4"/><rect x="396" y="108" width="12" height="50" rx="6" fill="#55595e" stroke-width="2"/>
+<rect x="460" y="100" width="36" height="66" rx="13" fill="#2a2c2f" stroke-width="2.4"/><rect x="454" y="108" width="12" height="50" rx="6" fill="#55595e" stroke-width="2"/>
+<path d="M374 110v20M488 110v20" stroke="#6b7077" stroke-width="2.5"/>
+</g>
+<g font-size="15"><text x="59" y="160" text-anchor="middle" class="m">USB-C</text>
+<path class="cus" d="M216 82 V56"/><text x="216" y="46" text-anchor="middle" style="fill:var(--cu);font-weight:700">Z<tspan font-size="11" dy="3">out</tspan><tspan dy="-3" style="font-weight:400"> of the DAC</tspan></text>
+<text x="431" y="196" text-anchor="middle" style="fill:var(--cu);font-weight:700">32 Ω load</text></g>
+</svg>
+<div style="margin-top:12px;display:grid;gap:8px">
+<label for="zo" style="font-size:14px">Output impedance: <b id="zov">1.0 Ω</b></label>
+<input id="zo" type="range" min="0.1" max="10" step="0.1" value="1" style="width:100%;accent-color:var(--cu);height:28px">
+<div class="figs" style="margin:0"><div><b id="lossv">−0.27 dB</b><span>level into 32 Ω</span></div><div><b id="dfv">32</b><span>damping factor</span></div></div>
+<p class="tl" style="margin:0">V<sub>load</sub> / V = Z<sub>L</sub> / (Z<sub>L</sub> + Z<sub>out</sub>)</p>
+</div>
+</figure>
+</article>
+</div></section>
+
+<section class="band grp" id="research" style="background:var(--plane)"><div class="wrap">
+<h2>Research</h2>
+<article class="panel">
+<div>
+<h3>D-band helically shielded interconnect</h3>
+<div class="meta">High Speed Electronics Lab, UCLA · P.I. M.-C. Frank Chang · Aug 2026 – now</div>
+<p>Replicating a 3D-printed micro-coax for chip-to-chip links at 110–170 GHz. The arched inner conductor is wrapped in a two-strand helical shield that lands on split ring pads, fed by ground-signal-ground pads on high-resistivity silicon.</p>
+<p>The model is rebuilt from my HFSS project: 35 µm inner wire, 12 µm shield wire at 45 µm radius, 35 µm signal and 70 µm ground pads. Drag to rotate.</p>
+<div class="figs"><div><b>&lt; 1.5 dB</b><span>target insertion loss</span></div><div><b>&gt; 10 dB</b><span>target return loss to 155 GHz</span></div></div>
+<details class="tools"><summary>Tools I used</summary><ul><li>Ansys HFSS for full-wave simulation</li><li>Modal network solve with a 110–170 GHz sweep</li></ul></details>
+</div>
+<figure class="fig" style="background:var(--bg)">
+<div id="v3" style="position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;touch-action:none"><p id="v3m" style="position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);margin:0;max-width:none">Loading 3D model…</p></div>
+<figcaption>Copper: printed inner conductor and shield. Gold: GSG pads and rings. Grey: silicon. Geometry from the .aedt file.</figcaption>
+</figure>
+</article>
+</div></section>
+
+<section class="band grp" id="experience"><div class="wrap">
+<h2>Experience</h2>
+
+<article class="panel">
+<div>
+<h3>Driver alert + telemetry PCB</h3>
+<div class="meta">Bruin Formula Racing · Formula SAE Electric · Jun 2026 – now</div>
+<p>A custom STM32 board that turns vehicle events into audio alerts for the driver over I2S, and sends telemetry off the car. I designed and validated the board, and got end-to-end audio latency under 40 ms by sizing the firmware's audio buffers.</p>
+<div class="figs"><div><b>&lt; 40 ms</b><span>event to sound</span></div></div>
+<details class="tools"><summary>Tools I used</summary><ul><li>KiCad for the PCB</li><li>C++ firmware on an STM32</li><li>I2S for the audio link</li></ul></details>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 520 284" role="img" aria-label="Illustration of the driver alert board: vehicle connector, STM32, I2S amplifier driving a speaker, and a telemetry radio with antenna">
+<rect x="31" y="52" width="360" height="200" rx="12" fill="#000" opacity=".16"/>
+<rect x="24" y="42" width="360" height="200" rx="12" fill="#1f6b4a" stroke="#17191a" stroke-width="2.5"/>
+<path d="M38 47 H370" stroke="#3c9a70" stroke-width="2" stroke-linecap="round"/>
+<circle cx="44" cy="62" r="7" style="fill:var(--plane)" stroke="#d8b860" stroke-width="3.5"/><circle cx="364" cy="62" r="7" style="fill:var(--plane)" stroke="#d8b860" stroke-width="3.5"/><circle cx="44" cy="222" r="7" style="fill:var(--plane)" stroke="#d8b860" stroke-width="3.5"/><circle cx="364" cy="222" r="7" style="fill:var(--plane)" stroke="#d8b860" stroke-width="3.5"/>
+<g fill="none" stroke="#49a87c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M54 132 H120 L132 140 H166M54 148 H112 L124 156 H166M214 96 V70 H288M225 96 V80 H288M340 64 H352 V84 H364M340 76 H346 V96 H364M262 150 H280 V178 H292M262 163 H272 V192 H292M352 192 H386M203 192 V206M214 192 V206M100 74 V112 H166"/></g>
+<rect x="10" y="116" width="46" height="48" rx="4" fill="#ebe9e3" stroke="#17191a" stroke-width="2.2"/><g fill="#2a2c2f"><rect x="18" y="124" width="16" height="6"/><rect x="18" y="134" width="16" height="6"/><rect x="18" y="144" width="16" height="6"/><rect x="18" y="154" width="16" height="6"/></g>
+<rect x="178" y="92" width="6" height="9" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="178" y="187" width="6" height="9" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="162" y="108" width="9" height="6" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="257" y="108" width="9" height="6" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="189" y="92" width="6" height="9" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="189" y="187" width="6" height="9" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="162" y="119" width="9" height="6" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="257" y="119" width="9" height="6" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="200" y="92" width="6" height="9" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="200" y="187" width="6" height="9" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="162" y="130" width="9" height="6" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="257" y="130" width="9" height="6" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="211" y="92" width="6" height="9" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="211" y="187" width="6" height="9" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="162" y="141" width="9" height="6" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="257" y="141" width="9" height="6" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="222" y="92" width="6" height="9" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="222" y="187" width="6" height="9" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="162" y="152" width="9" height="6" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="257" y="152" width="9" height="6" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="233" y="92" width="6" height="9" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="233" y="187" width="6" height="9" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="162" y="163" width="9" height="6" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="257" y="163" width="9" height="6" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="244" y="92" width="6" height="9" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="244" y="187" width="6" height="9" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="162" y="174" width="9" height="6" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="257" y="174" width="9" height="6" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="170" y="100" width="88" height="88" rx="4" fill="#2a2c2f" stroke="#17191a" stroke-width="2.2"/><path d="M176 105 H252" stroke="#4a4e53" stroke-width="2"/><circle cx="182" cy="114" r="3" fill="#6b7077"/>
+<text x="214" y="151" text-anchor="middle" font-size="16" style="fill:#fff;font-weight:700">STM32</text>
+<rect x="285" y="59" width="8" height="5" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="335" y="59" width="8" height="5" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="285" y="68" width="8" height="5" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="335" y="68" width="8" height="5" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="285" y="77" width="8" height="5" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="335" y="77" width="8" height="5" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="292" y="54" width="44" height="32" rx="3" fill="#2a2c2f" stroke="#17191a" stroke-width="2"/><text x="314" y="74" text-anchor="middle" font-size="10" style="fill:#fff">I2S amp</text>
+<rect x="362" y="76" width="30" height="28" rx="3" fill="#ebe9e3" stroke="#17191a" stroke-width="2"/><circle cx="378" cy="84" r="2.5" fill="#2a2c2f"/><circle cx="378" cy="96" r="2.5" fill="#2a2c2f"/>
+<path d="M392 84 C418 84 414 100 430 102" fill="none" stroke="#c8402f" stroke-width="3.5" stroke-linecap="round"/><path d="M392 96 C414 96 412 114 430 116" fill="none" stroke="#2a2c2f" stroke-width="3.5" stroke-linecap="round"/>
+<ellipse cx="472" cy="160" rx="38" ry="5" fill="#000" opacity=".13"/>
+<circle cx="468" cy="110" r="44" fill="#3a3d41" stroke="#17191a" stroke-width="2.5"/><circle cx="468" cy="110" r="36" fill="#5b5f65" stroke="#17191a" stroke-width="1.5"/><circle cx="468" cy="110" r="27" fill="#4a4e53"/><circle cx="468" cy="110" r="12" fill="#24262a" stroke="#17191a" stroke-width="1.5"/>
+<path d="M441 96 A31 31 0 0 1 466 79" fill="none" stroke="#9aa0a7" stroke-width="3" stroke-linecap="round"/>
+<rect x="292" y="166" width="60" height="50" rx="3" fill="#cfd2d6" stroke="#17191a" stroke-width="2"/><rect x="297" y="171" width="50" height="5" rx="2.5" fill="#eceef0"/><text x="322" y="200" text-anchor="middle" font-size="11" style="fill:#5b5f65;font-weight:700">RADIO</text>
+<rect x="384" y="183" width="18" height="18" rx="2" fill="#d8b860" stroke="#17191a" stroke-width="2"/><rect x="402" y="187.5" width="100" height="9" rx="4.5" fill="#2a2c2f" stroke="#17191a" stroke-width="1.5"/>
+<g class="cus" stroke-linecap="round"><path d="M482 208 A12 12 0 0 0 504 208"/><path d="M476 214 A19 19 0 0 0 510 214"/></g>
+<rect x="188" y="206" width="40" height="18" rx="8" fill="#d5d8dc" stroke="#17191a" stroke-width="1.5"/><rect x="195" y="209" width="26" height="3" rx="1.5" fill="#f0f1f3"/>
+<rect x="120" y="84" width="16" height="9" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="120" y="84" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="132.5" y="84" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="142" y="84" width="16" height="9" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="142" y="84" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="154.5" y="84" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="84" y="196" width="16" height="9" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="84" y="196" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="96.5" y="196" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="106" y="196" width="16" height="9" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="106" y="196" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="118.5" y="196" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="250" y="216" width="16" height="9" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="250" y="216" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="262.5" y="216" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="306" y="116" width="16" height="9" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="306" y="116" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="318.5" y="116" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="306" y="132" width="16" height="9" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="306" y="132" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="318.5" y="132" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="120" y="214" width="16" height="9" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="120" y="214" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="132.5" y="214" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/>
+<circle cx="88" cy="70" r="4.5" fill="#7be07b" stroke="#17191a" stroke-width="1.2"/><circle cx="100" cy="70" r="4.5" fill="#e0604c" stroke="#17191a" stroke-width="1.2"/>
+<g font-size="14"><path class="ln" style="stroke-width:1.2" d="M314 52 V30"/><text x="314" y="22" text-anchor="middle">Audio out over I2S</text>
+<text x="468" y="176" text-anchor="middle">Speaker</text><text x="452" y="246" text-anchor="middle">Telemetry</text>
+<path class="ln" style="stroke-width:1.2" d="M30 166 V262"/><text x="38" y="268">Vehicle bus in</text></g>
+</svg>
+<figcaption>Illustration of the signal path, not the actual layout.</figcaption>
+</figure>
+</article>
+
+<article class="panel">
+<div>
+<h3>VCU crystal oscillators</h3>
+<div class="meta">Bruin Formula Racing · vehicle control unit</div>
+<p>Specified both clock sources for the VCU: the high-speed HSE crystal and the 32.768 kHz LSE crystal for the real-time clock. For each, I sized the load capacitors from the crystal's rated load capacitance and board stray capacitance, then checked that the MCU's oscillator gain beats the crystal's critical gain by at least 5×, following ST's AN2867.</p>
+<div class="figs"><div><b>5×</b><span>gain margin criterion</span></div><div><b>20 ppm</b><span>frequency accuracy, validated</span></div></div>
+<details class="tools"><summary>Tools I used</summary><ul><li>ST application note AN2867 as the design guide</li><li>STM32 oscillator specs from the datasheet</li></ul></details>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 520 250" role="img" aria-label="Close-up illustration of the crystal circuits beside the STM32: HSE crystal with two load capacitors and a series resistor, and the small 32.768 kHz LSE crystal">
+<rect x="8" y="8" width="504" height="234" rx="10" fill="#1f6b4a" stroke="#17191a" stroke-width="2.5"/><path d="M22 13 H498" stroke="#3c9a70" stroke-width="2" stroke-linecap="round"/>
+<g fill="none" stroke="#49a87c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M169 150 V204 H178M169 204 H110M86 204 H66M274 150 V160M274 184 V204 H262M274 204 H332M356 204 H376"/>
+<path d="M346 43 H438M458 43 H476M346 91 H438M458 91 H476M400 43 V91"/>
+<path d="M127 150 V170 H60M211 150 V172M316 150 V168 H350" opacity=".55"/></g>
+<rect x="122" y="134" width="10" height="16" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="143" y="134" width="10" height="16" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="164" y="134" width="10" height="16" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="185" y="134" width="10" height="16" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="206" y="134" width="10" height="16" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="227" y="134" width="10" height="16" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="248" y="134" width="10" height="16" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="269" y="134" width="10" height="16" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="290" y="134" width="10" height="16" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="311" y="134" width="10" height="16" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="330" y="38" width="16" height="10" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="330" y="62" width="16" height="10" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="330" y="86" width="16" height="10" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/><rect x="330" y="110" width="16" height="10" fill="#cfd2d6" stroke="#17191a" stroke-width="1"/>
+<rect x="110" y="24" width="220" height="110" rx="5" fill="#2a2c2f" stroke="#17191a" stroke-width="2.4"/><path d="M118 30 H322" stroke="#4a4e53" stroke-width="2.5"/><circle cx="126" cy="42" r="4" fill="#6b7077"/>
+<text x="220" y="86" text-anchor="middle" font-size="22" style="fill:#fff;font-weight:700">STM32</text>
+<g font-size="9.5" style="fill:#c4c7cb"><text x="169" y="127" text-anchor="middle" style="fill:#e6a573">OSC_IN</text><text x="274" y="127" text-anchor="middle" style="fill:#e6a573">OSC_OUT</text></g>
+<rect x="266" y="160" width="16" height="24" fill="#24262a" stroke="#17191a" stroke-width="1.2"/><rect x="266" y="160" width="16" height="4" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="266" y="180" width="16" height="4" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/>
+<rect x="164" y="196" width="14" height="16" fill="#d8b860" stroke="#17191a" stroke-width="1.2"/><rect x="262" y="196" width="14" height="16" fill="#d8b860" stroke="#17191a" stroke-width="1.2"/>
+<rect x="176" y="186" width="88" height="36" rx="16" fill="#d5d8dc" stroke="#17191a" stroke-width="2"/><rect x="190" y="191" width="60" height="5" rx="2.5" fill="#f3f4f5"/><text x="220" y="212" text-anchor="middle" font-size="12" style="fill:#6b7077;font-weight:700">X1</text>
+<rect x="86" y="196" width="26" height="16" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="86" y="196" width="3.5" height="16" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="108.5" y="196" width="3.5" height="16" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="332" y="196" width="26" height="16" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="332" y="196" width="3.5" height="16" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="354.5" y="196" width="3.5" height="16" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><circle cx="60" cy="204" r="7" fill="#d8b860" stroke="#17191a" stroke-width="1.5"/><circle cx="60" cy="204" r="2.9" fill="#12261c"/><circle cx="382" cy="204" r="7" fill="#d8b860" stroke="#17191a" stroke-width="1.5"/><circle cx="382" cy="204" r="2.9" fill="#12261c"/>
+<rect x="389" y="48" width="22" height="38" rx="3" fill="#d5d8dc" stroke="#17191a" stroke-width="1.6"/><rect x="393" y="52" width="4" height="30" rx="2" fill="#f3f4f5"/>
+<rect x="438" y="36" width="20" height="14" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="438" y="36" width="3.5" height="14" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="454.5" y="36" width="3.5" height="14" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="438" y="84" width="20" height="14" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="438" y="84" width="3.5" height="14" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="454.5" y="84" width="3.5" height="14" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><circle cx="482" cy="43" r="6" fill="#d8b860" stroke="#17191a" stroke-width="1.5"/><circle cx="482" cy="43" r="2.5" fill="#12261c"/><circle cx="482" cy="91" r="6" fill="#d8b860" stroke="#17191a" stroke-width="1.5"/><circle cx="482" cy="91" r="2.5" fill="#12261c"/>
+<rect x="36" y="50" width="9" height="16" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="36" y="50" width="9" height="3.5" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="36" y="62.5" width="9" height="3.5" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="36" y="84" width="9" height="16" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="36" y="84" width="9" height="3.5" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="36" y="96.5" width="9" height="3.5" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="60" y="50" width="9" height="16" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="60" y="50" width="9" height="3.5" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="60" y="62.5" width="9" height="3.5" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="440" y="170" width="16" height="9" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="440" y="170" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="452.5" y="170" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="440" y="190" width="16" height="9" fill="#c9a27a" stroke="#17191a" stroke-width="1.2"/><rect x="440" y="190" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><rect x="452.5" y="190" width="3.5" height="9" fill="#dfe1e4" stroke="#17191a" stroke-width="1"/><circle cx="480" cy="214" r="5" fill="#d8b860" stroke="#17191a" stroke-width="1.5"/><circle cx="480" cy="214" r="2.1" fill="#12261c"/><circle cx="36" cy="150" r="5" fill="#d8b860" stroke="#17191a" stroke-width="1.5"/><circle cx="36" cy="150" r="2.1" fill="#12261c"/>
+<g font-size="12" style="fill:#fff"><text x="99" y="232" text-anchor="middle" style="fill:#fff">CL1</text><text x="345" y="232" text-anchor="middle" style="fill:#fff">CL2</text><text x="290" y="176" style="fill:#fff">Rext</text>
+<text x="220" y="238" text-anchor="middle" style="fill:#fff">HSE crystal</text><text x="446" y="122" text-anchor="middle" style="fill:#fff">LSE 32.768 kHz</text></g>
+</svg>
+<p class="tl" style="margin:12px 0 4px">C<sub>L</sub> = C<sub>L1</sub>·C<sub>L2</sub> / (C<sub>L1</sub> + C<sub>L2</sub>) + C<sub>stray</sub></p>
+<p class="tl" style="margin:0">g<sub>m,crit</sub> = 4·ESR·(2πF)²·(C<sub>0</sub> + C<sub>L</sub>)², with g<sub>m</sub> / g<sub>m,crit</sub> ≥ 5</p>
+<figcaption>Illustration of the two crystal circuits, not the actual layout.</figcaption>
+</figure>
+</article>
+
+<article class="panel">
+<div>
+<h3>Conduct-risk dashboards</h3>
+<div class="meta">RBC Capital Markets · data engineering intern, compliance · Jun – Sep 2025</div>
+<p>Replaced a manual Excel workflow with Python pipelines and dashboards that track conduct-risk metrics across two business lines: mandatory leave, conflict-of-interest escalations and off-channel communications.</p>
+<div class="figs"><div><b>2 hrs</b><span>saved per reporting cycle</span></div><div><b>2</b><span>business lines</span></div></div>
+<details class="tools"><summary>Tools I used</summary><ul><li>Python</li><li>pandas and NumPy for the pipelines</li></ul></details>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 520 214" role="img" aria-label="Illustration: a pile of spreadsheets goes through a Python pipeline and comes out as a dashboard">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink)"/></marker></defs>
+<ellipse cx="82" cy="176" rx="56" ry="6" fill="#000" opacity=".12"/>
+<g transform="rotate(-10 80 110)"><rect x="30" y="50" width="100" height="120" rx="3" fill="#fff" stroke="#17191a" stroke-width="2"/><rect x="31" y="51" width="98" height="15" fill="#2f9e6b"/><path d="M30 82 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 98 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 114 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 130 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 146 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 162 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M63 51 V170M97 51 V170" stroke="#c9cdd2" stroke-width="1.2"/></g><g transform="rotate(-2 80 110)"><rect x="30" y="50" width="100" height="120" rx="3" fill="#fff" stroke="#17191a" stroke-width="2"/><rect x="31" y="51" width="98" height="15" fill="#2f9e6b"/><path d="M30 82 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 98 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 114 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 130 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 146 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 162 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M63 51 V170M97 51 V170" stroke="#c9cdd2" stroke-width="1.2"/></g><g transform="rotate(6 80 110)"><rect x="30" y="50" width="100" height="120" rx="3" fill="#fff" stroke="#17191a" stroke-width="2"/><rect x="31" y="51" width="98" height="15" fill="#2f9e6b"/><path d="M30 82 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 98 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 114 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 130 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 146 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 162 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M63 51 V170M97 51 V170" stroke="#c9cdd2" stroke-width="1.2"/></g>
+<rect x="205" y="56" width="130" height="120" rx="8" fill="#000" opacity=".14"/>
+<rect x="200" y="50" width="130" height="120" rx="8" fill="#24262a" stroke="#17191a" stroke-width="2.2"/><circle cx="214" cy="64" r="3.5" fill="#e0604c"/><circle cx="226" cy="64" r="3.5" fill="#e3b341"/><circle cx="238" cy="64" r="3.5" fill="#57b36a"/><rect x="212" y="82" width="40" height="6" rx="3" fill="#e08a52"/><rect x="222" y="95" width="70" height="6" rx="3" fill="#cfd2d6"/><rect x="222" y="108" width="52" height="6" rx="3" fill="#8fb7e8"/><rect x="232" y="121" width="60" height="6" rx="3" fill="#cfd2d6"/><rect x="232" y="134" width="34" height="6" rx="3" fill="#e08a52"/><rect x="222" y="147" width="80" height="6" rx="3" fill="#cfd2d6"/><rect x="212" y="160" width="46" height="6" rx="3" fill="#8fb7e8"/>
+<ellipse cx="450" cy="170" rx="44" ry="5" fill="#000" opacity=".12"/>
+<rect x="441" y="138" width="18" height="22" fill="#9da2a8" stroke="#17191a" stroke-width="2"/><rect x="420" y="158" width="60" height="9" rx="4" fill="#cfd2d6" stroke="#17191a" stroke-width="2"/>
+<rect x="390" y="44" width="120" height="96" rx="7" fill="#2a2c2f" stroke="#17191a" stroke-width="2.4"/><rect x="396" y="50" width="108" height="84" rx="3" fill="#fff"/>
+<rect x="402" y="110" width="7" height="18" fill="#9da2a8"/><rect x="413" y="98" width="7" height="30" fill="#9da2a8"/><rect x="424" y="104" width="7" height="24" fill="#9da2a8"/><rect x="435" y="84" width="7" height="44" fill="#b0571f"/><rect x="446" y="94" width="7" height="34" fill="#9da2a8"/><path d="M402 76 L420 66 L436 72 L454 58" fill="none" stroke="#b0571f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="482" cy="72" r="12" fill="none" stroke="#9da2a8" stroke-width="6"/><path d="M482 60 A12 12 0 0 1 494 72" fill="none" stroke="#b0571f" stroke-width="6"/>
+<path d="M466 104 H498M466 114 H490M466 124 H496" stroke="#c9cdd2" stroke-width="3" stroke-linecap="round"/>
+<path class="ln" d="M146 104 C160 94 178 94 192 104" marker-end="url(#ar)"/><path class="ln" d="M338 104 C352 94 368 94 382 104" marker-end="url(#ar)"/>
+<g font-size="14" text-anchor="middle"><text x="82" y="204">Spreadsheets</text><text x="265" y="204">pandas pipeline</text><text x="450" y="204">Dashboards</text></g>
+</svg>
+</figure>
+</article>
+</div></section>
+
+<style>
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px}
+.kit h3{font-size:16px;font-weight:700;margin-bottom:6px}.kit p{color:var(--mute)}
+</style>
+<section class="band grp" style="background:var(--plane)"><div class="wrap">
+<h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:24px">Tools</h2>
+<div class="kit">
+<div><h3>Design and simulation</h3><p>KiCad, Altium, LTspice, HFSS, Qucs-S, MATLAB</p></div>
+<div><h3>Code</h3><p>C++, Python, Linux</p></div>
+<div><h3>Bench</h3><p>Oscilloscope, logic analyzer, VNA, spectrum analyzer, RTL-SDR, multimeter, bench supply</p></div>
+</div></div></section>
+
+<style>
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:99px;text-decoration:none}
+.links a:hover{background:var(--cu);border-color:var(--cu);color:#fff}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+</style>
+<section class="band grp" id="contact"><div class="wrap">
+<h2 style="font-size:clamp(28px,4vw,40px)">Contact</h2>
+<p style="color:var(--mute);margin-top:12px">Looking for audio, consumer electronics and RF hardware internships.</p>
+<div class="links"><a href="mailto:safwan.rashid2728@gmail.com">safwan.rashid2728@gmail.com</a><a href="https://github.com/safwanrashid1">GitHub</a><a href="https://www.linkedin.com/in/safwan-rashid/">LinkedIn</a></div>
+</div></section>
+<footer><div class="wrap">Safwan Rashid · Los Angeles</div></footer>
+
+<script>
+{
+const zo=document.getElementById("zo");
+const upd=()=>{const z=+zo.value;document.getElementById("zov").textContent=z.toFixed(1)+" Ω";
+document.getElementById("lossv").textContent=(20*Math.log10(32/(32+z))).toFixed(2).replace("-","−")+" dB";
+document.getElementById("dfv").textContent=(32/z).toFixed(z<1?0:1)};
+zo.addEventListener("input",upd);upd();
+}
+</script>
+<script>
+{
+const I={fin:["Input feed","3.0 mm microstrip from the SMA. Its last 38 mm runs beside resonator 1 across a 0.6 mm gap, which couples the signal in."],
+r1:["Resonator 1","A 76 mm half-wave line. The first half couples to the input feed, the second half to resonator 2."],
+r2:["Resonator 2","A 75 mm half-wave line in the middle, 3.1 mm from each neighbour. This looser coupling sets the filter's bandwidth."],
+r3:["Resonator 3","A 76 mm half-wave line, mirror of resonator 1. It couples to resonator 2 and hands off to the output feed."],
+fout:["Output feed","Picks the filtered signal off resonator 3 across a 0.6 mm gap and carries it to the output SMA."],
+j1:["Input connector","Edge-launch SMA. Four 0.4 mm vias tie its ground pads to the ground plane on the back."],
+j2:["Output connector","Edge-launch SMA to the RTL-SDR. Four 0.4 mm vias tie its ground pads to the ground plane on the back."],
+back:["Ground plane","Solid copper pour across the whole back side. It is the return path that makes the top traces microstrip lines."]};
+const svg=document.getElementById("pcb"),info=document.getElementById("pinfo"),hot=[...svg.querySelectorAll(".hot")];
+const show=k=>{info.replaceChildren(Object.assign(document.createElement("b"),{textContent:I[k][0]}),Object.assign(document.createElement("span"),{textContent:I[k][1]}))};
+const sel=k=>{svg.classList.add("has-sel");hot.forEach(g=>g.classList.toggle("sel",g.dataset.k===k));show(k)};
+hot.forEach(g=>{["pointerenter","click","focus"].forEach(e=>g.addEventListener(e,()=>sel(g.dataset.k)))});
+const lt=document.getElementById("ltop"),lb=document.getElementById("lbot");
+const layer=b=>{document.getElementById("ptop").style.display=b?"none":"";document.getElementById("pback").style.display=b?"":"none";lt.setAttribute("aria-pressed",!b);lb.setAttribute("aria-pressed",b);
+svg.classList.remove("has-sel");hot.forEach(g=>g.classList.remove("sel"));if(b)show("back");else info.innerHTML="<b>Hover or tap a part of the board.</b><span>Drawn to scale from the V1 Gerbers: 170 × 36 mm, 2 layers.</span>"};
+lt.addEventListener("click",()=>layer(false));lb.addEventListener("click",()=>layer(true));
+}
+</script>
+<script src="geo.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const box=document.getElementById("v3"),msg=document.getElementById("v3m");
+try{
+const T=THREE,S=0.01;
+const P=([x,y,z])=>new T.Vector3(x*S,z*S,-y*S);
+const sc=new T.Scene();
+const cam=new T.PerspectiveCamera(35,4/3,0.01,100);
+const rd=new T.WebGLRenderer({antialias:true,alpha:true});
+rd.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(rd.domElement);msg.remove();
+sc.add(new T.HemisphereLight(0xffffff,0x555555,0.9));
+const dl=new T.DirectionalLight(0xffffff,0.8);dl.position.set(2,4,3);sc.add(dl);
+const mCu=new T.MeshStandardMaterial({color:0xc8743c,metalness:.6,roughness:.35});
+const mAu=new T.MeshStandardMaterial({color:0xd8b860,metalness:.5,roughness:.4});
+const mSi=new T.MeshStandardMaterial({color:0x8a8f96,roughness:.8,transparent:true,opacity:.55});
+const tube=(pts,r,m)=>sc.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(P)),400,r*S,10,false),m));
+tube(G.inner,17.5,mCu);tube(G.arc,6,mCu);tube(G.ha,6,mCu);tube(G.hb,6,mCu);
+const bx=(x,y,z,sx,sy,sz,m)=>{const g=new T.Mesh(new T.BoxGeometry(sx*S,sz*S,sy*S),m);g.position.set((x+sx/2)*S,(z+sz/2)*S,-(y+sy/2)*S);sc.add(g)};
+bx(-300,-260,-30,600,520,30,mSi);
+[[-300,-17.5,210],[90,-17.5,210]].forEach(([x,y,w])=>bx(x,y,0,w,35,3,mAu));
+[[-300,40],[-300,-110],[110,40],[110,-110]].forEach(([x,y])=>bx(x,y,0,x<0?190:190,70,3,mAu));
+const ring=(cx,side)=>{const s=new T.Shape(),a=Math.asin(40/52.5),ro=52.5,ri=37.5,st=side<0?Math.PI-a:-a,en=side<0?-Math.PI+a:a-2*Math.PI;
+const pts=[];for(let i=0;i<=60;i++){const t=side<0?(Math.PI-a)-(i/60)*(2*Math.PI-2*a):a+(i/60)*(2*Math.PI-2*a);pts.push([ro*Math.cos(t),ro*Math.sin(t)])}
+const ip=[];for(let i=0;i<=40;i++){const t=side<0?-Math.PI/2+(i/40)*Math.PI:Math.PI/2+(i/40)*Math.PI;ip.push([ri*Math.cos(t),ri*Math.sin(t)])}
+s.moveTo(pts[0][0],pts[0][1]);pts.slice(1).forEach(p=>s.lineTo(p[0],p[1]));
+s.lineTo(0,side<0?-40:-40);s.lineTo(0,side<0?-ri:-ri);
+const inner=side<0?ip:ip;inner.forEach(p=>s.lineTo(p[0],p[1]));s.lineTo(0,40);s.closePath();
+const g=new T.ExtrudeGeometry(s,{depth:3,bevelEnabled:false});const m=new T.Mesh(g,mAu);
+m.rotation.x=-Math.PI/2;m.scale.set(S,S,S);m.position.set(cx*S,0,0);sc.add(m)};
+ring(-110,-1);ring(110,1);
+const ctl=new T.OrbitControls(cam,rd.domElement);ctl.enableDamping=false;ctl.target.set(0,.5,0);
+cam.position.set(2.5,2.3,3.3);ctl.update();
+const draw=()=>rd.render(sc,cam);ctl.addEventListener("change",draw);
+const ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();draw()});ro.observe(box);
+}catch(e){msg.textContent="3D view unavailable in this browser."}
+}
+</script>
+</body>
+</html>
