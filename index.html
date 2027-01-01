@@ -3,83 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Safwan Rashid hardware work</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<title>Safwan Rashid, RF and audio hardware</title>
+<meta name="description" content="Safwan Rashid designs RF and audio hardware: filters, boards and signal chains. Electronic Materials Engineering at UCLA, class of 2028.">
+<meta property="og:title" content="Safwan Rashid, RF and audio hardware">
+<meta property="og:description" content="Safwan Rashid designs RF and audio hardware: filters, boards and signal chains. Electronic Materials Engineering at UCLA, class of 2028.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://safwanrashid1.github.io/">
+<meta property="og:image" content="https://safwanrashid1.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b4a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b4a3a'/%3E%3Cpath d='M4 24h8l4-17 4 17h8' fill='none' stroke='%23efc65a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121312);--ink:light-dark(#141414,#ededea);--mute:light-dark(#585854,#a6a6a0);--plane:light-dark(#eceae5,#1c1d1b);--line:light-dark(#d6d5d0,#30312e);--cu:light-dark(#b0571f,#e08a52)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:Archivo;src:url(vendor/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light dark;
+--mask:#0b4a3a;--mask2:#083a2e;--silk:#eef5f0;--silk2:#b3cfc3;--gold:#efc65a;
+--bg:light-dark(#fff,#0c1714);--ink:light-dark(#10211b,#e6eeea);--mute:light-dark(#4c5f57,#9db0a8);
+--plane:light-dark(#e9f0ec,#14231e);--line:light-dark(#c9d6cf,#284038);--link:light-dark(#0b5a45,#7fd0b3);--cu:light-dark(#a8501b,#e6975f)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-decoration-color:var(--cu);text-underline-offset:3px}a:hover{color:var(--cu)}a:focus-visible,input:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
-h1,h2,h3{font-weight:500;line-height:1.08;margin:0}p{margin:0 0 12px;max-width:62ch}
-.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}.wrap{max-width:1180px;margin-inline:auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-padding-top:72px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;font-stretch:125%;text-wrap:balance}
+p{margin:0 0 14px;max-width:60ch;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1200px,100% - 2*max(5vw,18px));margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;color:#000;padding:8px 14px}
+
+nav{position:sticky;top:0;z-index:5;background:var(--mask);color:var(--silk)}
+nav .wrap{display:flex;gap:4px 24px;align-items:center;min-height:56px}
+nav a{color:var(--silk2);text-decoration:none;padding:10px 0}nav a:hover{color:#fff;text-decoration:underline}
+nav .name{color:var(--silk);font-weight:600;font-stretch:115%;margin-right:auto}
+
+.hero{background:var(--mask);color:var(--silk)}
+.hero a{color:var(--silk)}
+.lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(32px,6vw,88px);align-items:end;padding-block:clamp(36px,6vw,76px) clamp(32px,4vw,52px)}
+h1{font-size:clamp(34px,5.2vw,66px);line-height:1.04;letter-spacing:-.02em}
+.lead p{font-size:18px;margin-bottom:14px}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px}.links a{padding:6px 0}
+.lead .links{margin:0;font-size:16px}
+.scope{background:var(--mask2);padding-block:18px 30px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px}
+#read{margin:0;font-size:17px;min-height:1.6em;max-width:none;font-variant-numeric:tabular-nums}#read b{color:var(--gold);font-weight:600}
+#filt{flex:none;display:flex;align-items:center;gap:12px;min-height:44px;padding:0;background:none;border:0;color:var(--silk);font:inherit;font-weight:600;cursor:pointer}
+#filt i{width:52px;height:28px;border-radius:14px;border:2px solid var(--silk2);position:relative;transition:background .2s,border-color .2s}
+#filt i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--silk);transition:transform .2s}
+#filt[aria-checked=true] i{background:var(--gold);border-color:var(--gold)}#filt[aria-checked=true] i::after{transform:translateX(24px);background:var(--mask2)}
+#spec{display:block;width:100%;height:clamp(260px,38vw,430px);touch-action:pan-y;cursor:crosshair}#spec:focus-visible{outline-offset:-3px}
+.note{color:var(--silk2);font-size:15px;margin-top:14px;margin-bottom:0;max-width:none}
+
+section{padding-block:clamp(48px,7vw,96px)}
+#research{background:var(--plane)}#research .fig{background:var(--bg)}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.015em}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px clamp(28px,5vw,72px);align-items:center;padding-top:clamp(32px,4vw,52px)}
+.panel+.panel{margin-top:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.panel h3{font-size:clamp(22px,2.3vw,28px);line-height:1.18;letter-spacing:-.01em}
+.meta{margin:10px 0 16px;color:var(--mute);font-size:15px;line-height:1.5}.meta span{display:block}
+.tag{display:inline-block;font-size:13px;font-weight:600;font-stretch:100%;letter-spacing:0;line-height:1.5;padding:1px 9px;border:1.5px solid currentColor;border-radius:4px;color:var(--link);vertical-align:3px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin:20px 0}
+.stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.stats dd{margin:0;font-size:27px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}.stats dt{font-size:15px;line-height:1.4;color:var(--mute)}
+.tools{border-block:1px solid var(--line);margin-top:18px}
+.tools summary{min-height:46px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-weight:600}
+.tools summary::-webkit-details-marker{display:none}.tools summary::after{content:"+";font-size:22px;color:var(--link)}.tools[open] summary::after{content:"−"}
+.tools ul{margin:0 0 14px;padding-left:20px;color:var(--mute)}.tools li{margin-bottom:4px}
+.more{margin:16px 0 0}
+.fig{margin:0;background:var(--plane);border-radius:6px;padding:clamp(16px,2.4vw,30px);min-height:440px;display:flex;flex-direction:column;justify-content:center}
+.fig svg{display:block;width:100%;height:auto}
+.fig text{font-family:Archivo,sans-serif;fill:var(--ink)}.fig .m{fill:var(--mute)}
+.fig .ln{stroke:var(--ink);fill:none;stroke-width:1.5}.fig .cus{stroke:var(--cu);fill:none;stroke-width:2}
+.fig figcaption{color:var(--mute);font-size:15px;line-height:1.5;margin-top:14px}
+.ctl{margin-top:18px}.ctl label{font-size:16px}.ctl input{display:block;width:100%;height:36px;margin:0;accent-color:var(--link)}.ctl .stats{margin:6px 0 12px}
+.eq{font-size:16px;color:var(--mute);margin:0 0 6px}sub{font-size:.72em;line-height:0}
+.hot{cursor:pointer;outline:none;transition:opacity .15s}#pcb.has-sel .hot:not(.sel){opacity:.4}.hot.sel rect[fill^=url],.hot:focus-visible rect[fill^=url]{stroke:#fff;stroke-width:.5}
+.seg{display:flex;margin-top:20px}.seg button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:none;color:inherit;font:inherit;font-size:15px;cursor:pointer}
+.seg button:first-child{border-radius:5px 0 0 5px}.seg button:last-child{border-radius:0 5px 5px 0;border-left:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#pinfo{margin-top:16px;min-height:6em;font-size:16px;line-height:1.5}#pinfo b{display:block;font-size:17px}#pinfo span{color:var(--mute)}
+#v3{aspect-ratio:4/3;overflow:hidden;cursor:grab}#v3:active{cursor:grabbing}#v3 img,#v3 canvas{display:block;width:100%!important;height:100%!important;object-fit:contain}
+
+#tools{border-top:1px solid var(--line)}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin:28px 0 0}.kit dt{font-weight:600}.kit dd{margin:4px 0 0;color:var(--mute)}
+footer{background:var(--mask);color:var(--silk);padding-block:clamp(48px,7vw,88px) 32px}footer a{color:var(--silk)}footer h2{max-width:22ch}
+footer .links{font-size:19px;margin:22px 0 48px;max-width:none}.end{color:var(--silk2);font-size:15px;margin:0}
+@media(max-width:860px){.lead,.panel,.kit{grid-template-columns:minmax(0,1fr)}.fig{min-height:0}}
+@media(max-width:600px){nav .wrap{gap:0 16px;flex-wrap:wrap;padding-block:6px;font-size:15px}nav .name{width:100%;padding-bottom:0}html{scroll-padding-top:92px}.bar{flex-direction:column-reverse;align-items:flex-start}#read{min-height:3.2em}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}html{scroll-behavior:auto}}
+@media print{nav{position:static}}
 </style>
 </head>
 <body>
+<a class="skip" href="#projects">Skip to projects</a>
+<nav><div class="wrap"><a class="name" href="#top">Safwan Rashid</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
 
-<style>
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
-nav .wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}nav b{font-weight:700;margin-right:auto}
-nav a{text-decoration:none;color:var(--mute);padding:8px 0}
-</style>
-<nav><div class="wrap"><b>Safwan Rashid</b><a href="#projects">Projects</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
-
-<style>
-.hero h1{font-size:clamp(36px,6vw,56px);max-width:18ch}
-.hero p{color:var(--mute);font-size:18px;margin-top:16px}
-</style>
-<header class="band hero"><div class="wrap">
-<h1>Audio and RF hardware.</h1>
-<p>Boards, filters and signal chains, designed and then measured. Electronic Materials Engineering at UCLA, class of 2028.</p>
-</div></header>
-
-<style>
-.grp{border-top:1px solid var(--line)}
-.grp>.wrap>h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
-.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);padding-block:clamp(28px,4vw,48px);border-bottom:1px solid var(--line);align-items:center}
-.panel:last-child{border-bottom:0}
-.panel .meta{color:var(--mute);font-size:14px;margin:8px 0 14px}
-.panel h3{font-size:clamp(24px,3vw,30px)}
-.tag{display:inline-block;font-size:13px;padding:1px 10px;border-radius:99px;background:var(--cu);color:#fff;margin-left:8px;vertical-align:4px}
-.figs{display:flex;flex-wrap:wrap;gap:10px 32px;margin:6px 0 14px}
-.figs b{display:block;font-size:28px;font-weight:500;color:var(--cu);line-height:1.1}
-.figs span{font-size:14px;color:var(--mute)}
-.tl{font-size:14px;color:var(--mute)}
-.fig{background:var(--plane);border-radius:4px;padding:16px;margin:0}
-.fig svg{display:block;width:100%;height:auto}
-.fig text{font-family:"Hanken Grotesk",sans-serif;fill:var(--ink)}
-.fig .m{fill:var(--mute)}
-.fig .ln{stroke:var(--ink);fill:none;stroke-width:1.5}
-.fig .bx{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
-.fig .cu{fill:var(--cu)}.fig .cus{stroke:var(--cu);fill:none;stroke-width:2}
-.fig figcaption{color:var(--mute);font-size:14px;margin-top:10px}
-.hot{cursor:pointer;outline:none;transition:opacity .15s}#pcb.has-sel .hot:not(.sel){opacity:.4}.hot.sel rect[fill^=url]{stroke:#fff;stroke-width:.4}.hot:focus-visible rect[fill^=url]{stroke:#fff;stroke-width:.6}
-.seg{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.seg button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:none;color:inherit;font:inherit;font-size:14px;border-radius:99px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#pinfo{margin-top:12px;min-height:5.2em;font-size:14px}#pinfo b{display:block;font-size:16px}#pinfo span{color:var(--mute)}
-sub{font-size:.75em}
-.tools{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:6px;max-width:62ch}
-.tools summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;font-weight:500}
-.tools summary::-webkit-details-marker{display:none}.tools summary::after{content:"+";font-size:22px;color:var(--cu)}.tools[open] summary::after{content:"−"}
-.tools ul{margin:0 0 14px;padding-left:20px;color:var(--mute)}.tools li{margin-bottom:4px}
-@media(max-width:820px){.panel{grid-template-columns:minmax(0,1fr)}}
-</style>
-
-<section class="band grp" id="projects"><div class="wrap">
-<h2>Projects</h2>
-
-<article class="panel">
-<div>
-<h3>ADS-B front-end bandpass filter</h3>
-<div class="meta">Aug – Oct 2026 · RF design</div>
-<p>A cheap RTL-SDR gets swamped by FM and cellular signals. I swept 50–1700 MHz to map the interference, then compared sweeps at two tuner gains to show the front end was compressing. That measurement set the spec for a 3rd-order Chebyshev filter made of three parallel-coupled λ/2 microstrip resonators, which I tuned with EM simulation and checked on a NanoVNA.</p>
-<div class="figs"><div><b>+43.7 dB</b><span>out-of-band signals above the noise floor</span></div><div><b>10.3 dB</b><span>front-end compression</span></div></div>
-<details class="tools"><summary>Tools I used</summary><ul><li>KiCad for the board layout</li><li>Qucs-S for EM simulation of the coupled lines</li><li>rtl_power on Linux for the spectrum sweeps</li><li>Python for the survey and gain analysis</li><li>NanoVNA to check the passband</li></ul></details><p style="margin-top:10px"><a href="https://github.com/safwanrashid1/Filter-Design-for-ADS-B-signals-from-Budget-Software-Defined-Radio">See it on GitHub</a></p>
+<header class="hero" id="top">
+<div class="wrap lead">
+<h1>I design RF and audio hardware, then measure it.</h1>
+<div><p>I study Electronic Materials Engineering at UCLA, class of 2028. I'm looking for hardware internships in RF, audio and consumer electronics.</p>
+<p class="links"><a href="mailto:safwan.rashid2728@gmail.com">safwan.rashid2728@gmail.com</a><a href="https://github.com/safwanrashid1">GitHub</a><a href="https://www.linkedin.com/in/safwan-rashid/">LinkedIn</a></p></div>
 </div>
-<figure class="fig">
-<svg id="pcb" viewBox="-10 -7 190 50" role="group" aria-label="Filter board drawn from its Gerber files. Select a part for details.">
+<div class="scope">
+<div class="wrap bar"><p id="read" aria-live="polite"></p>
+<button id="filt" type="button" role="switch" aria-checked="false"><i></i>1090 MHz filter</button></div>
+<canvas id="spec" tabindex="0" role="img" aria-label="Measured radio spectrum from 50 to 1700 MHz. The strongest signals are FM radio near 99 MHz, TV near 572 MHz and two-way radio near 859 MHz, over 30 dB above the noise floor. The aircraft channel at 1090 MHz is quiet. Use the left and right arrow keys to read values."></canvas>
+<p class="wrap note">I measured this with an RTL-SDR on 15 August 2026. Aircraft broadcast their positions at 1090 MHz, and nearly everything loud is somewhere else, so I designed a filter to keep it out. The switch applies the filter's ideal 3rd-order response, calculated, to the measured data.</p>
+</div>
+</header>
+
+<main>
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+<article class="panel">
+<div class="txt">
+<h3>ADS-B front-end bandpass filter</h3>
+<p class="meta"><span>RF design</span><span>Aug to Oct 2026</span></p>
+<p>A cheap RTL-SDR gets swamped by FM and cellular signals. I swept 50–1700 MHz to map the interference, then compared sweeps at two tuner gains to show the front end was compressing.</p>
+<p>That measurement set the spec for a 3rd-order Chebyshev filter: three parallel-coupled λ/2 microstrip resonators, tuned with EM simulation and checked on a NanoVNA.</p><dl class="stats"><div><dt>eight strongest interferers combined, above the noise floor</dt><dd>+43.7 dB</dd></div><div><dt>of tuner gain lost to compression</dt><dd>10.3 dB</dd></div></dl><details class="tools"><summary>Tools I used</summary><ul><li>KiCad for the board layout</li><li>Qucs-S for EM simulation of the coupled lines</li><li>rtl_power on Linux for the spectrum sweeps</li><li>Python for the survey and gain analysis</li><li>NanoVNA to check the passband</li></ul></details><p class="more"><a href="https://github.com/safwanrashid1/Filter-Design-for-ADS-B-signals-from-Budget-Software-Defined-Radio">Data, code and Gerbers on GitHub</a></p>
+</div>
+<figure class="fig"><svg id="pcb" viewBox="-10 -7 190 50" role="group" aria-label="Filter board drawn from its Gerber files. Select a part for details.">
 <defs><linearGradient id="gcu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6a573"/><stop offset="1" stop-color="#b3602c"/></linearGradient>
 <linearGradient id="gau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eadb9e"/><stop offset="1" stop-color="#a98f48"/></linearGradient></defs>
 <rect x="1" y="1.4" width="170" height="36" rx=".8" fill="#000" opacity=".16"/>
@@ -91,17 +131,14 @@ sub{font-size:.75em}
 <div id="pinfo"><b>Hover or tap a part of the board.</b><span>Drawn to scale from the V1 Gerbers: 170 × 36 mm, 2 layers.</span></div>
 </figure>
 </article>
-
 <article class="panel">
-<div>
-<h3>USB DAC + headphone study<span class="tag">In progress</span></h3>
-<div class="meta">Nov 2026 – now · audio measurement</div>
-<p>Measuring a USB DAC's frequency response, distortion, noise and output impedance against a loopback baseline. The headphone is modelled as a load on the DAC's output impedance: a voltage divider. Wherever the headphone's impedance changes with frequency, the divider turns that into a change in frequency response.</p>
-<p>Drag the slider to see how much level a given output impedance costs into a 32 Ω load.</p>
-<details class="tools"><summary>Tools I used</summary><ul><li>REW for the audio measurements</li><li>Python to process the results</li><li>LTspice to model the DAC and headphone load</li></ul></details>
+<div class="txt">
+<h3>USB DAC and headphone study <span class="tag">In progress</span></h3>
+<p class="meta"><span>Audio measurement</span><span>Nov 2026 to now</span></p>
+<p>I'm measuring a USB DAC's frequency response, distortion, noise and output impedance against a loopback baseline.</p>
+<p>The DAC's output impedance and the headphone form a voltage divider. Wherever the headphone's impedance changes with frequency, the divider turns that into a change in frequency response. Drag the slider to see the level lost into a 32 Ω load.</p><details class="tools"><summary>Tools I used</summary><ul><li>REW for the audio measurements</li><li>Python to process the results</li><li>LTspice to model the DAC and headphone load</li></ul></details>
 </div>
-<figure class="fig">
-<svg viewBox="0 0 520 210" role="img" aria-label="Illustration of a USB-C DAC dongle plugged into a pair of headphones">
+<figure class="fig"><svg viewBox="0 0 520 210" role="img" aria-label="Illustration of a USB-C DAC dongle plugged into a pair of headphones">
 <g stroke="#17191a" stroke-linejoin="round" stroke-linecap="round">
 <path d="M98 112 C130 112 140 112 172 112" fill="none" stroke-width="12"/><path d="M98 112 C130 112 140 112 172 112" fill="none" stroke="#f3f2ee" stroke-width="7"/>
 <rect x="18" y="99" width="40" height="26" rx="9" fill="#cfd2d6" stroke-width="2.2"/><rect x="26" y="108" width="24" height="8" rx="4" fill="#2a2c2f" stroke="none"/>
@@ -120,48 +157,37 @@ sub{font-size:.75em}
 <g font-size="15"><text x="59" y="160" text-anchor="middle" class="m">USB-C</text>
 <path class="cus" d="M216 82 V56"/><text x="216" y="46" text-anchor="middle" style="fill:var(--cu);font-weight:700">Z<tspan font-size="11" dy="3">out</tspan><tspan dy="-3" style="font-weight:400"> of the DAC</tspan></text>
 <text x="431" y="196" text-anchor="middle" style="fill:var(--cu);font-weight:700">32 Ω load</text></g>
-</svg>
-<div style="margin-top:12px;display:grid;gap:8px">
-<label for="zo" style="font-size:14px">Output impedance: <b id="zov">1.0 Ω</b></label>
-<input id="zo" type="range" min="0.1" max="10" step="0.1" value="1" style="width:100%;accent-color:var(--cu);height:28px">
-<div class="figs" style="margin:0"><div><b id="lossv">−0.27 dB</b><span>level into 32 Ω</span></div><div><b id="dfv">32</b><span>damping factor</span></div></div>
-<p class="tl" style="margin:0">V<sub>load</sub> / V = Z<sub>L</sub> / (Z<sub>L</sub> + Z<sub>out</sub>)</p>
-</div>
+</svg><div class="ctl"><label for="zo" >Output impedance: <b id="zov">1.0 Ω</b></label>
+<input id="zo" type="range" min="0.1" max="10" step="0.1" value="1" >
+<dl class="stats"><div><dt>level into 32 Ω</dt><dd id="lossv">−0.27 dB</dd></div><div><dt>damping factor</dt><dd id="dfv">32</dd></div></dl>
+<p class="eq">V<sub>load</sub> / V = Z<sub>L</sub> / (Z<sub>L</sub> + Z<sub>out</sub>)</p></div>
 </figure>
 </article>
 </div></section>
-
-<section class="band grp" id="research" style="background:var(--plane)"><div class="wrap">
+<section id="research"><div class="wrap">
 <h2>Research</h2>
 <article class="panel">
-<div>
-<h3>D-band helically shielded interconnect</h3>
-<div class="meta">High Speed Electronics Lab, UCLA · P.I. M.-C. Frank Chang · Aug 2026 – now</div>
-<p>Replicating a 3D-printed micro-coax for chip-to-chip links at 110–170 GHz. The arched inner conductor is wrapped in a two-strand helical shield that lands on split ring pads, fed by ground-signal-ground pads on high-resistivity silicon.</p>
-<p>The model is rebuilt from my HFSS project: 35 µm inner wire, 12 µm shield wire at 45 µm radius, 35 µm signal and 70 µm ground pads. Drag to rotate.</p>
-<div class="figs"><div><b>&lt; 1.5 dB</b><span>target insertion loss</span></div><div><b>&gt; 10 dB</b><span>target return loss to 155 GHz</span></div></div>
-<details class="tools"><summary>Tools I used</summary><ul><li>Ansys HFSS for full-wave simulation</li><li>Modal network solve with a 110–170 GHz sweep</li></ul></details>
+<div class="txt">
+<h3>D-band helically shielded interconnect <span class="tag">In progress</span></h3>
+<p class="meta"><span>High Speed Electronics Lab, UCLA</span><span>P.I. M.-C. Frank Chang</span><span>Aug 2026 to now</span></p>
+<p>I'm replicating a published 3D-printed micro-coax for chip-to-chip links at 110–170 GHz. The arched inner conductor is wrapped in a two-strand helical shield that lands on split ring pads, fed by ground-signal-ground pads on high-resistivity silicon.</p>
+<p>This is the geometry from my HFSS project: 35 µm inner wire, 12 µm shield wire at 45 µm radius, 35 µm signal pads and 70 µm ground pads.</p><dl class="stats"><div><dt>published insertion loss to match</dt><dd>&lt; 1.5 dB</dd></div><div><dt>published return loss to match, up to 155 GHz</dt><dd>&gt; 10 dB</dd></div></dl><details class="tools"><summary>Tools I used</summary><ul><li>Ansys HFSS for full-wave simulation</li><li>Modal network solve with a 110–170 GHz sweep</li></ul></details>
 </div>
-<figure class="fig" style="background:var(--bg)">
-<div id="v3" style="position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;touch-action:none"><p id="v3m" style="position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);margin:0;max-width:none">Loading 3D model…</p></div>
-<figcaption>Copper: printed inner conductor and shield. Gold: GSG pads and rings. Grey: silicon. Geometry from the .aedt file.</figcaption>
+<figure class="fig">
+<div id="v3"><img src="interconnect.png" width="1200" height="900" alt="3D model of the interconnect: a copper arch wrapped in a two-strand helical shield, landing on gold pads on a silicon block"></div>
+<figcaption><span id="v3m">Drag to rotate.</span> Copper is the printed conductor and shield, gold the pads and rings, grey the silicon.</figcaption>
 </figure>
 </article>
 </div></section>
-
-<section class="band grp" id="experience"><div class="wrap">
+<section id="experience"><div class="wrap">
 <h2>Experience</h2>
-
 <article class="panel">
-<div>
-<h3>Driver alert + telemetry PCB</h3>
-<div class="meta">Bruin Formula Racing · Formula SAE Electric · Jun 2026 – now</div>
-<p>A custom STM32 board that turns vehicle events into audio alerts for the driver over I2S, and sends telemetry off the car. I designed and validated the board, and got end-to-end audio latency under 40 ms by sizing the firmware's audio buffers.</p>
-<div class="figs"><div><b>&lt; 40 ms</b><span>event to sound</span></div></div>
-<details class="tools"><summary>Tools I used</summary><ul><li>KiCad for the PCB</li><li>C++ firmware on an STM32</li><li>I2S for the audio link</li></ul></details>
+<div class="txt">
+<h3>Driver alert and telemetry PCB</h3>
+<p class="meta"><span>Bruin Formula Racing, Formula SAE Electric</span><span>Jun 2026 to now</span></p>
+<p>A custom STM32 board that turns vehicle events into audio alerts for the driver over I2S, and sends telemetry off the car. I designed and validated the board, and got end-to-end audio latency under 40 ms by sizing the firmware's audio buffers.</p><dl class="stats"><div><dt>from vehicle event to sound</dt><dd>&lt; 40 ms</dd></div></dl><details class="tools"><summary>Tools I used</summary><ul><li>KiCad for the PCB</li><li>C++ firmware on an STM32</li><li>I2S for the audio link</li></ul></details>
 </div>
-<figure class="fig">
-<svg viewBox="0 0 520 284" role="img" aria-label="Illustration of the driver alert board: vehicle connector, STM32, I2S amplifier driving a speaker, and a telemetry radio with antenna">
+<figure class="fig"><svg viewBox="0 0 520 284" role="img" aria-label="Illustration of the driver alert board: vehicle connector, STM32, I2S amplifier driving a speaker, and a telemetry radio with antenna">
 <rect x="31" y="52" width="360" height="200" rx="12" fill="#000" opacity=".16"/>
 <rect x="24" y="42" width="360" height="200" rx="12" fill="#1f6b4a" stroke="#17191a" stroke-width="2.5"/>
 <path d="M38 47 H370" stroke="#3c9a70" stroke-width="2" stroke-linecap="round"/>
@@ -190,17 +216,14 @@ sub{font-size:.75em}
 <figcaption>Illustration of the signal path, not the actual layout.</figcaption>
 </figure>
 </article>
-
 <article class="panel">
-<div>
+<div class="txt">
 <h3>VCU crystal oscillators</h3>
-<div class="meta">Bruin Formula Racing · vehicle control unit</div>
-<p>Specified both clock sources for the VCU: the high-speed HSE crystal and the 32.768 kHz LSE crystal for the real-time clock. For each, I sized the load capacitors from the crystal's rated load capacitance and board stray capacitance, then checked that the MCU's oscillator gain beats the crystal's critical gain by at least 5×, following ST's AN2867.</p>
-<div class="figs"><div><b>5×</b><span>gain margin criterion</span></div><div><b>20 ppm</b><span>frequency accuracy, validated</span></div></div>
-<details class="tools"><summary>Tools I used</summary><ul><li>ST application note AN2867 as the design guide</li><li>STM32 oscillator specs from the datasheet</li></ul></details>
+<p class="meta"><span>Bruin Formula Racing</span><span>Vehicle control unit</span></p>
+<p>I specified both clock sources for the vehicle control unit: the high-speed crystal (HSE) and the 32.768 kHz crystal (LSE) for the real-time clock.</p>
+<p>For each, I sized the load capacitors from the crystal's rated load and the board's stray capacitance, then checked that the STM32's oscillator gain beats the crystal's critical gain by at least 5×, following ST's AN2867.</p><dl class="stats"><div><dt>gain margin criterion</dt><dd>5×</dd></div><div><dt>frequency accuracy, validated</dt><dd>20 ppm</dd></div></dl><details class="tools"><summary>Tools I used</summary><ul><li>ST application note AN2867 as the design guide</li><li>STM32 oscillator specs from the datasheet</li></ul></details>
 </div>
-<figure class="fig">
-<svg viewBox="0 0 520 250" role="img" aria-label="Close-up illustration of the crystal circuits beside the STM32: HSE crystal with two load capacitors and a series resistor, and the small 32.768 kHz LSE crystal">
+<figure class="fig"><svg viewBox="0 0 520 250" role="img" aria-label="Close-up illustration of the crystal circuits beside the STM32: HSE crystal with two load capacitors and a series resistor, and the small 32.768 kHz LSE crystal">
 <rect x="8" y="8" width="504" height="234" rx="10" fill="#1f6b4a" stroke="#17191a" stroke-width="2.5"/><path d="M22 13 H498" stroke="#3c9a70" stroke-width="2" stroke-linecap="round"/>
 <g fill="none" stroke="#49a87c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
 <path d="M169 150 V204 H178M169 204 H110M86 204 H66M274 150 V160M274 184 V204 H262M274 204 H332M356 204 H376"/>
@@ -220,22 +243,18 @@ sub{font-size:.75em}
 <g font-size="12" style="fill:#fff"><text x="99" y="232" text-anchor="middle" style="fill:#fff">CL1</text><text x="345" y="232" text-anchor="middle" style="fill:#fff">CL2</text><text x="290" y="176" style="fill:#fff">Rext</text>
 <text x="220" y="238" text-anchor="middle" style="fill:#fff">HSE crystal</text><text x="446" y="122" text-anchor="middle" style="fill:#fff">LSE 32.768 kHz</text></g>
 </svg>
-<p class="tl" style="margin:12px 0 4px">C<sub>L</sub> = C<sub>L1</sub>·C<sub>L2</sub> / (C<sub>L1</sub> + C<sub>L2</sub>) + C<sub>stray</sub></p>
-<p class="tl" style="margin:0">g<sub>m,crit</sub> = 4·ESR·(2πF)²·(C<sub>0</sub> + C<sub>L</sub>)², with g<sub>m</sub> / g<sub>m,crit</sub> ≥ 5</p>
+<div class="ctl"><p class="eq">C<sub>L</sub> = C<sub>L1</sub>C<sub>L2</sub> / (C<sub>L1</sub> + C<sub>L2</sub>) + C<sub>stray</sub></p>
+<p class="eq">g<sub>m,crit</sub> = 4 ESR (2πF)² (C<sub>0</sub> + C<sub>L</sub>)², and g<sub>m</sub> / g<sub>m,crit</sub> ≥ 5</p></div>
 <figcaption>Illustration of the two crystal circuits, not the actual layout.</figcaption>
 </figure>
 </article>
-
 <article class="panel">
-<div>
+<div class="txt">
 <h3>Conduct-risk dashboards</h3>
-<div class="meta">RBC Capital Markets · data engineering intern, compliance · Jun – Sep 2025</div>
-<p>Replaced a manual Excel workflow with Python pipelines and dashboards that track conduct-risk metrics across two business lines: mandatory leave, conflict-of-interest escalations and off-channel communications.</p>
-<div class="figs"><div><b>2 hrs</b><span>saved per reporting cycle</span></div><div><b>2</b><span>business lines</span></div></div>
-<details class="tools"><summary>Tools I used</summary><ul><li>Python</li><li>pandas and NumPy for the pipelines</li></ul></details>
+<p class="meta"><span>RBC Capital Markets, data engineering intern in compliance</span><span>Jun to Sep 2025</span></p>
+<p>I replaced a manual Excel workflow with Python pipelines and dashboards that track conduct-risk metrics across two business lines: mandatory leave, conflict-of-interest escalations and off-channel communications.</p><dl class="stats"><div><dt>saved every reporting cycle</dt><dd>2 hours</dd></div></dl><details class="tools"><summary>Tools I used</summary><ul><li>Python</li><li>pandas and NumPy for the pipelines</li></ul></details>
 </div>
-<figure class="fig">
-<svg viewBox="0 0 520 214" role="img" aria-label="Illustration: a pile of spreadsheets goes through a Python pipeline and comes out as a dashboard">
+<figure class="fig"><svg viewBox="0 0 520 214" role="img" aria-label="Illustration: a pile of spreadsheets goes through a Python pipeline and comes out as a dashboard">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink)"/></marker></defs>
 <ellipse cx="82" cy="176" rx="56" ry="6" fill="#000" opacity=".12"/>
 <g transform="rotate(-10 80 110)"><rect x="30" y="50" width="100" height="120" rx="3" fill="#fff" stroke="#17191a" stroke-width="2"/><rect x="31" y="51" width="98" height="15" fill="#2f9e6b"/><path d="M30 82 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 98 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 114 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 130 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 146 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 162 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M63 51 V170M97 51 V170" stroke="#c9cdd2" stroke-width="1.2"/></g><g transform="rotate(-2 80 110)"><rect x="30" y="50" width="100" height="120" rx="3" fill="#fff" stroke="#17191a" stroke-width="2"/><rect x="31" y="51" width="98" height="15" fill="#2f9e6b"/><path d="M30 82 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 98 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 114 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 130 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 146 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 162 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M63 51 V170M97 51 V170" stroke="#c9cdd2" stroke-width="1.2"/></g><g transform="rotate(6 80 110)"><rect x="30" y="50" width="100" height="120" rx="3" fill="#fff" stroke="#17191a" stroke-width="2"/><rect x="31" y="51" width="98" height="15" fill="#2f9e6b"/><path d="M30 82 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 98 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 114 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 130 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 146 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M30 162 H130" stroke="#c9cdd2" stroke-width="1.2"/><path d="M63 51 V170M97 51 V170" stroke="#c9cdd2" stroke-width="1.2"/></g>
@@ -249,36 +268,79 @@ sub{font-size:.75em}
 <path d="M466 104 H498M466 114 H490M466 124 H496" stroke="#c9cdd2" stroke-width="3" stroke-linecap="round"/>
 <path class="ln" d="M146 104 C160 94 178 94 192 104" marker-end="url(#ar)"/><path class="ln" d="M338 104 C352 94 368 94 382 104" marker-end="url(#ar)"/>
 <g font-size="14" text-anchor="middle"><text x="82" y="204">Spreadsheets</text><text x="265" y="204">pandas pipeline</text><text x="450" y="204">Dashboards</text></g>
-</svg>
-</figure>
+</svg></figure>
 </article>
 </div></section>
+<section id="tools"><div class="wrap">
+<h2>Tools</h2>
+<dl class="kit">
+<div><dt>Design and simulation</dt><dd>KiCad, Altium, LTspice, HFSS, Qucs-S, MATLAB</dd></div>
+<div><dt>Code</dt><dd>C++, Python, Linux</dd></div>
+<div><dt>Bench</dt><dd>Oscilloscope, logic analyzer, VNA, spectrum analyzer, RTL-SDR, multimeter, bench supply</dd></div>
+</dl></div></section>
+</main>
+<footer id="contact"><div class="wrap">
+<h2>Hiring for RF, audio or consumer hardware? Email me.</h2>
+<p class="links"><a href="mailto:safwan.rashid2728@gmail.com">safwan.rashid2728@gmail.com</a><a href="https://github.com/safwanrashid1">GitHub</a><a href="https://www.linkedin.com/in/safwan-rashid/">LinkedIn</a></p>
+<p class="end">Safwan Rashid, Los Angeles</p>
+</div></footer>
 
-<style>
-.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px}
-.kit h3{font-size:16px;font-weight:700;margin-bottom:6px}.kit p{color:var(--mute)}
-</style>
-<section class="band grp" style="background:var(--plane)"><div class="wrap">
-<h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:24px">Tools</h2>
-<div class="kit">
-<div><h3>Design and simulation</h3><p>KiCad, Altium, LTspice, HFSS, Qucs-S, MATLAB</p></div>
-<div><h3>Code</h3><p>C++, Python, Linux</p></div>
-<div><h3>Bench</h3><p>Oscilloscope, logic analyzer, VNA, spectrum analyzer, RTL-SDR, multimeter, bench supply</p></div>
-</div></div></section>
-
-<style>
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:99px;text-decoration:none}
-.links a:hover{background:var(--cu);border-color:var(--cu);color:#fff}
-footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-</style>
-<section class="band grp" id="contact"><div class="wrap">
-<h2 style="font-size:clamp(28px,4vw,40px)">Contact</h2>
-<p style="color:var(--mute);margin-top:12px">Looking for audio, consumer electronics and RF hardware internships.</p>
-<div class="links"><a href="mailto:safwan.rashid2728@gmail.com">safwan.rashid2728@gmail.com</a><a href="https://github.com/safwanrashid1">GitHub</a><a href="https://www.linkedin.com/in/safwan-rashid/">LinkedIn</a></div>
-</div></section>
-<footer><div class="wrap">Safwan Rashid · Los Angeles</div></footer>
-
+<script src="survey.js"></script>
+<script>
+{
+// Measured spectrum, with the filter's ideal response applied on demand.
+const cv=document.getElementById("spec"),cx=cv.getContext("2d"),read=document.getElementById("read"),sw=document.getElementById("filt");
+const {start,db10}=SURVEY,N=db10.length,end=start+N-1,D=db10.map(v=>v/10),LOW=-7,TOP=46;
+// 3rd-order Chebyshev, 0.1 dB ripple, 5% bandwidth at 1090 MHz
+const rej=f=>{const w=20*(f/1090-1090/f),t=4*w**3-3*w;return 10*Math.log10(1+(10**.01-1)*t*t)};
+const J=D.map((_,i)=>rej(start+i));
+const bands=[[88,108,"FM radio"],[108,137,"Aircraft voice and navigation"],[137,139,"Weather satellites"],[174,216,"TV"],[470,608,"TV"],[617,652,"Cellular"],[717,787,"Cellular"],[851,868,"Two-way radio"],[869,894,"Cellular"],[1088,1092,"Aircraft positions (ADS-B)"]];
+const tags=[[98,"FM"],[572,"TV"],[632,"Cellular"],[859,"Two-way radio"]];
+let mix=0,goal=0,hov=null,W=0,H=0,raf=0;
+const X=f=>(f-start)/(end-start)*W,lvl=i=>Math.max(LOW,D[i]-J[i]*mix),base=()=>H-30,Y=d=>18+(TOP-d)/(TOP-LOW)*(base()-18);
+function draw(){
+  const r=devicePixelRatio||1;cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,W,H);
+  cx.font='500 14px Archivo,sans-serif';cx.textBaseline="alphabetic";
+  // passband
+  cx.fillStyle="rgba(239,198,90,"+(.16+.16*mix)+")";cx.fillRect(X(1063),18,Math.max(4,X(1117)-X(1063)),base()-18);
+  // frequency axis
+  cx.fillStyle="#b3cfc3";cx.strokeStyle="rgba(179,207,195,.35)";cx.lineWidth=1;
+  cx.beginPath();cx.moveTo(0,base()+.5);cx.lineTo(W,base()+.5);cx.stroke();
+  for(const f of W<600?[400,800,1200]:[200,400,600,800,1000,1200,1400,1600]){cx.textAlign="center";cx.fillText(f+(f===(W<600?1200:1600)?" MHz":""),X(f),H-9)}
+  // ghost of the unfiltered trace
+  if(mix>0){cx.beginPath();for(let i=0;i<N;i++)cx[i?"lineTo":"moveTo"](X(start+i),Y(D[i]));cx.strokeStyle="rgba(179,207,195,"+.38*mix+")";cx.lineWidth=1;cx.stroke()}
+  // trace
+  cx.beginPath();cx.moveTo(0,base());for(let i=0;i<N;i++)cx.lineTo(X(start+i),Y(lvl(i)));cx.lineTo(W,base());cx.closePath();
+  cx.fillStyle="rgba(238,245,240,.13)";cx.fill();
+  cx.beginPath();for(let i=0;i<N;i++)cx[i?"lineTo":"moveTo"](X(start+i),Y(lvl(i)));cx.strokeStyle="#eef5f0";cx.lineWidth=W<600?1:1.5;cx.lineJoin="round";cx.stroke();
+  // labels on the loud signals, fading as the filter removes them
+  cx.fillStyle="#eef5f0";cx.globalAlpha=1-mix;
+  for(const [f,t] of tags){if(W<600&&(t==="TV"||t==="Cellular"))continue;let k=f-start;for(let j=k-3;j<=k+3;j++)if(D[j]>D[k])k=j;
+    cx.textAlign=f<200?"left":t==="TV"?"right":"center";cx.fillText(t,X(start+k)+(f<200?7:t==="TV"?-7:0),Y(D[k])-(t==="TV"||f<200?-5:8))}
+  cx.globalAlpha=1;cx.fillStyle="#efc65a";cx.textAlign="left";cx.font='600 15px Archivo,sans-serif';
+  cx.fillText("1090 MHz",X(1117)+8,32);cx.font='500 14px Archivo,sans-serif';cx.fillText("aircraft",X(1117)+8,50);
+  if(hov!==null){const x=X(start+hov),y=Y(lvl(hov));cx.strokeStyle="#efc65a";cx.beginPath();cx.moveTo(x,18);cx.lineTo(x,base());cx.stroke();cx.beginPath();cx.arc(x,y,4.5,0,7);cx.fill()}
+}
+function say(){
+  const on=goal===1;
+  if(hov===null){read.innerHTML=on?"Filter on. <b>Only the band around the aircraft channel gets through.</b>":"What a radio hears from 50 to 1700 MHz. <b>Switch the filter on.</b>";return}
+  const f=start+hov,b=bands.find(([a,z])=>f>=a&&f<=z),d=D[hov],s=Math.abs(d).toFixed(1)+" dB "+(d<0?"below":"above")+" the median";
+  read.innerHTML=`<b>${f} MHz</b>${b?", "+b[2]:""}: ${s}${on?`, filter removes ${J[hov]<1?J[hov].toFixed(1):Math.round(J[hov])} dB`:""}`;
+}
+function set(on){
+  goal=on?1:0;sw.setAttribute("aria-checked",on);say();cancelAnimationFrame(raf);
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){mix=goal;draw();return}
+  const a=mix,t0=performance.now();const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/700)),e=1-(1-p)**3;mix=a+(goal-a)*e;draw();if(p<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);
+}
+sw.addEventListener("click",()=>{hov=null;set(!goal)});
+const at=e=>{hov=Math.max(0,Math.min(N-1,Math.round(e.offsetX/W*(N-1))));draw();say()};
+cv.addEventListener("pointermove",at);cv.addEventListener("pointerdown",at);
+cv.addEventListener("pointerleave",()=>{hov=null;draw();say()});cv.addEventListener("blur",()=>{hov=null;draw();say()});
+cv.addEventListener("keydown",e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!k)return;e.preventDefault();hov=hov===null?1090-start:Math.max(0,Math.min(N-1,hov+k*(e.shiftKey?50:5)));draw();say()});
+new ResizeObserver(()=>{const r=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;draw()}).observe(cv);
+document.fonts&&document.fonts.ready.then(draw);say();
+}
+</script>
 <script>
 {
 const zo=document.getElementById("zo");
@@ -308,11 +370,10 @@ svg.classList.remove("has-sel");hot.forEach(g=>g.classList.remove("sel"));if(b)s
 lt.addEventListener("click",()=>layer(false));lb.addEventListener("click",()=>layer(true));
 }
 </script>
-<script src="geo.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
+const load=u=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});
+const start=()=>{
 const box=document.getElementById("v3"),msg=document.getElementById("v3m");
 try{
 const T=THREE,S=0.01;
@@ -320,7 +381,7 @@ const P=([x,y,z])=>new T.Vector3(x*S,z*S,-y*S);
 const sc=new T.Scene();
 const cam=new T.PerspectiveCamera(35,4/3,0.01,100);
 const rd=new T.WebGLRenderer({antialias:true,alpha:true});
-rd.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(rd.domElement);msg.remove();
+rd.setPixelRatio(Math.min(devicePixelRatio,2));
 sc.add(new T.HemisphereLight(0xffffff,0x555555,0.9));
 const dl=new T.DirectionalLight(0xffffff,0.8);dl.position.set(2,4,3);sc.add(dl);
 const mCu=new T.MeshStandardMaterial({color:0xc8743c,metalness:.6,roughness:.35});
@@ -341,11 +402,14 @@ const inner=side<0?ip:ip;inner.forEach(p=>s.lineTo(p[0],p[1]));s.lineTo(0,40);s.
 const g=new T.ExtrudeGeometry(s,{depth:3,bevelEnabled:false});const m=new T.Mesh(g,mAu);
 m.rotation.x=-Math.PI/2;m.scale.set(S,S,S);m.position.set(cx*S,0,0);sc.add(m)};
 ring(-110,-1);ring(110,1);
-const ctl=new T.OrbitControls(cam,rd.domElement);ctl.enableDamping=false;ctl.target.set(0,.5,0);
+const ctl=new T.OrbitControls(cam,rd.domElement);ctl.enableDamping=false;ctl.enableZoom=false;ctl.enablePan=false;rd.domElement.style.touchAction="pan-y";ctl.target.set(0,.5,0);
 cam.position.set(2.5,2.3,3.3);ctl.update();
 const draw=()=>rd.render(sc,cam);ctl.addEventListener("change",draw);
-const ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();draw()});ro.observe(box);
-}catch(e){msg.textContent="3D view unavailable in this browser."}
+const ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;rd.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();draw()});ro.observe(box);box.replaceChildren(rd.domElement);
+}catch(e){msg.textContent="Still view."}
+};
+new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();
+load("geo.js").then(()=>load("vendor/three.min.js")).then(()=>load("vendor/OrbitControls.js")).then(start).catch(()=>{document.getElementById("v3m").textContent="Still view."})},{rootMargin:"600px"}).observe(document.getElementById("v3"));
 }
 </script>
 </body>
