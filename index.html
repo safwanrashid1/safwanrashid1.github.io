@@ -11,46 +11,41 @@
 <meta property="og:url" content="https://safwanrashid1.github.io/">
 <meta property="og:image" content="https://safwanrashid1.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b4a3a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b4a3a'/%3E%3Cpath d='M4 24h8l4-17 4 17h8' fill='none' stroke='%23efc65a' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23000'/%3E%3Cpath d='M4 24h8l4-17 4 17h8' fill='none' stroke='%23fff' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="vendor/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Archivo;src:url(vendor/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:light dark;
---mask:#0b4a3a;--mask2:#083a2e;--silk:#eef5f0;--silk2:#b3cfc3;--gold:#efc65a;
---bg:light-dark(#fff,#0c1714);--ink:light-dark(#10211b,#e6eeea);--mute:light-dark(#4c5f57,#9db0a8);
---plane:light-dark(#e9f0ec,#14231e);--line:light-dark(#c9d6cf,#284038);--link:light-dark(#0b5a45,#7fd0b3);--cu:light-dark(#a8501b,#e6975f)}
+:root{color-scheme:light;--bg:#fff;--ink:#000;--mute:#555;--plane:#ededed;--line:#d0d0d0;--link:#000;--cu:#000}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;font-weight:600;font-stretch:125%;text-wrap:balance}
 p{margin:0 0 14px;max-width:60ch;text-wrap:pretty}
 a{color:var(--link);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
 .wrap{width:min(1200px,100% - 2*max(5vw,18px));margin-inline:auto}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:9;background:#fff;color:#000;padding:8px 14px}
 
-nav{position:sticky;top:0;z-index:5;background:var(--mask);color:var(--silk)}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #000}
 nav .wrap{display:flex;gap:4px 24px;align-items:center;min-height:56px}
-nav a{color:var(--silk2);text-decoration:none;padding:10px 0}nav a:hover{color:#fff;text-decoration:underline}
-nav .name{color:var(--silk);font-weight:600;font-stretch:115%;margin-right:auto}
+nav a{color:var(--mute);text-decoration:none;padding:10px 0}nav a:hover{color:#000;text-decoration:underline}
+nav .name{color:#000;font-weight:600;font-stretch:115%;margin-right:auto}
 
-.hero{background:var(--mask);color:var(--silk)}
-.hero a{color:var(--silk)}
 .lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(32px,6vw,88px);align-items:end;padding-block:clamp(36px,6vw,76px) clamp(32px,4vw,52px)}
 h1{font-size:clamp(34px,5.2vw,66px);line-height:1.04;letter-spacing:-.02em}
 .lead p{font-size:18px;margin-bottom:14px}
 .links{display:flex;flex-wrap:wrap;gap:4px 22px}.links a{padding:6px 0}
 .lead .links{margin:0;font-size:16px}
-.scope{background:var(--mask2);padding-block:18px 30px}
+.scope{background:#000;color:#fff;padding-block:18px 30px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px}
-#read{margin:0;font-size:17px;min-height:1.6em;max-width:none;font-variant-numeric:tabular-nums}#read b{color:var(--gold);font-weight:600}
-#filt{flex:none;display:flex;align-items:center;gap:12px;min-height:44px;padding:0;background:none;border:0;color:var(--silk);font:inherit;font-weight:600;cursor:pointer}
-#filt i{width:52px;height:28px;border-radius:14px;border:2px solid var(--silk2);position:relative;transition:background .2s,border-color .2s}
-#filt i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--silk);transition:transform .2s}
-#filt[aria-checked=true] i{background:var(--gold);border-color:var(--gold)}#filt[aria-checked=true] i::after{transform:translateX(24px);background:var(--mask2)}
-#spec{display:block;width:100%;height:clamp(260px,38vw,430px);touch-action:pan-y;cursor:crosshair}#spec:focus-visible{outline-offset:-3px}
-.note{color:var(--silk2);font-size:15px;margin-top:14px;margin-bottom:0;max-width:none}
+#read{margin:0;font-size:17px;min-height:1.6em;max-width:none;font-variant-numeric:tabular-nums}#read b{color:#fff;font-weight:600}
+#filt{flex:none;display:flex;align-items:center;gap:12px;min-height:44px;padding:0;background:none;border:0;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+#filt i{width:52px;height:28px;border-radius:14px;border:2px solid #b8b8b8;position:relative;transition:background .2s,border-color .2s}
+#filt i::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+#filt[aria-checked=true] i{background:#fff;border-color:#fff}#filt[aria-checked=true] i::after{transform:translateX(24px);background:#000}
+#spec{display:block;width:100%;height:clamp(260px,38vw,430px);touch-action:pan-y;cursor:crosshair}.scope :focus-visible,footer :focus-visible{outline-color:#fff}#spec:focus-visible{outline-offset:-3px}
+.note{color:#b8b8b8;font-size:15px;margin-top:14px;margin-bottom:0;max-width:none}
 
 section{padding-block:clamp(48px,7vw,96px)}
 #research{background:var(--plane)}#research .fig{background:var(--bg)}
@@ -75,16 +70,18 @@ h2{font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.015em}
 .fig figcaption{color:var(--mute);font-size:15px;line-height:1.5;margin-top:14px}
 .ctl{margin-top:18px}.ctl label{font-size:16px}.ctl input{display:block;width:100%;height:36px;margin:0;accent-color:var(--link)}.ctl .stats{margin:6px 0 12px}
 .eq{font-size:16px;color:var(--mute);margin:0 0 6px}sub{font-size:.72em;line-height:0}
-.hot{cursor:pointer;outline:none;transition:opacity .15s}#pcb.has-sel .hot:not(.sel){opacity:.4}.hot.sel rect[fill^=url],.hot:focus-visible rect[fill^=url]{stroke:#fff;stroke-width:.5}
-.seg{display:flex;margin-top:20px}.seg button{min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:none;color:inherit;font:inherit;font-size:15px;cursor:pointer}
-.seg button:first-child{border-radius:5px 0 0 5px}.seg button:last-child{border-radius:0 5px 5px 0;border-left:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#pinfo{margin-top:16px;min-height:6em;font-size:16px;line-height:1.5}#pinfo b{display:block;font-size:17px}#pinfo span{color:var(--mute)}
+.fig svg,#v3{filter:grayscale(1)}
+.show{padding:0;background:#e9e9e9;overflow:hidden;justify-content:flex-start}.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
+.strip img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:4/3;scroll-snap-align:start;display:block}
+.show figcaption{margin:0;padding:16px 22px 0;min-height:4.6em;color:var(--ink)}
+.ctrl{display:flex;align-items:center;justify-content:space-between;padding:6px 22px 18px}.ctrl span{color:var(--mute);font-variant-numeric:tabular-nums}
+.ctrl button{min-height:44px;padding:0 18px;border:1.5px solid #000;border-radius:5px;background:#fff;color:#000;font:inherit;font-size:16px;font-weight:600;cursor:pointer}.ctrl button:hover{background:#000;color:#fff}
 #v3{aspect-ratio:4/3;overflow:hidden;cursor:grab}#v3:active{cursor:grabbing}#v3 img,#v3 canvas{display:block;width:100%!important;height:100%!important;object-fit:contain}
 
 #tools{border-top:1px solid var(--line)}
 .kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin:28px 0 0}.kit dt{font-weight:600}.kit dd{margin:4px 0 0;color:var(--mute)}
-footer{background:var(--mask);color:var(--silk);padding-block:clamp(48px,7vw,88px) 32px}footer a{color:var(--silk)}footer h2{max-width:22ch}
-footer .links{font-size:19px;margin:22px 0 48px;max-width:none}.end{color:var(--silk2);font-size:15px;margin:0}
+footer{background:#000;color:#fff;padding-block:clamp(48px,7vw,88px) 32px}footer a{color:#fff}footer h2{max-width:22ch}
+footer .links{font-size:19px;margin:22px 0 48px;max-width:none}.end{color:#b8b8b8;font-size:15px;margin:0}
 @media(max-width:860px){.lead,.panel,.kit{grid-template-columns:minmax(0,1fr)}.fig{min-height:0}}
 @media(max-width:600px){nav .wrap{gap:0 16px;flex-wrap:wrap;padding-block:6px;font-size:15px}nav .name{width:100%;padding-bottom:0}html{scroll-padding-top:92px}.bar{flex-direction:column-reverse;align-items:flex-start}#read{min-height:3.2em}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}html{scroll-behavior:auto}}
@@ -119,17 +116,7 @@ footer .links{font-size:19px;margin:22px 0 48px;max-width:none}.end{color:var(--
 <p>A cheap RTL-SDR gets swamped by FM and cellular signals. I swept 50–1700 MHz to map the interference, then compared sweeps at two tuner gains to show the front end was compressing.</p>
 <p>That measurement set the spec for a 3rd-order Chebyshev filter: three parallel-coupled λ/2 microstrip resonators, tuned with EM simulation and checked on a NanoVNA.</p><dl class="stats"><div><dt>eight strongest interferers combined, above the noise floor</dt><dd>+43.7 dB</dd></div><div><dt>of tuner gain lost to compression</dt><dd>10.3 dB</dd></div></dl><details class="tools"><summary>Tools I used</summary><ul><li>KiCad for the board layout</li><li>Qucs-S for EM simulation of the coupled lines</li><li>rtl_power on Linux for the spectrum sweeps</li><li>Python for the survey and gain analysis</li><li>NanoVNA to check the passband</li></ul></details><p class="more"><a href="https://github.com/safwanrashid1/Filter-Design-for-ADS-B-signals-from-Budget-Software-Defined-Radio">Data, code and Gerbers on GitHub</a></p>
 </div>
-<figure class="fig"><svg id="pcb" viewBox="-10 -7 190 50" role="group" aria-label="Filter board drawn from its Gerber files. Select a part for details.">
-<defs><linearGradient id="gcu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6a573"/><stop offset="1" stop-color="#b3602c"/></linearGradient>
-<linearGradient id="gau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eadb9e"/><stop offset="1" stop-color="#a98f48"/></linearGradient></defs>
-<rect x="1" y="1.4" width="170" height="36" rx=".8" fill="#000" opacity=".16"/>
-<rect x="0" y="0" width="170" height="36" rx=".6" fill="#1f3a2e"/>
-<g id="ptop"><g class="hot" tabindex="0" role="button" aria-label="Input feed" data-k="fin"><rect x="0.0" y="6.023" width="47.319" height="5.42" fill="transparent"/><rect x="0.0" y="7.223" width="8.926" height="3.02" fill="url(#gcu)"/><rect x="8.916" y="7.439" width="38.403" height="2.588" fill="url(#gcu)"/></g><g class="hot" tabindex="0" role="button" aria-label="Resonator 1" data-k="r1"><rect x="8.926" y="9.206000000000001" width="76.074" height="5.422" fill="transparent"/><rect x="8.926" y="10.623" width="38.393" height="2.589" fill="url(#gcu)"/><rect x="47.319" y="10.406" width="37.681" height="3.022" fill="url(#gcu)"/></g><g class="hot" tabindex="0" role="button" aria-label="Resonator 2" data-k="r2"><rect x="47.319" y="15.289000000000001" width="75.362" height="5.422" fill="transparent"/><rect x="47.319" y="16.489" width="75.362" height="3.022" fill="url(#gcu)"/></g><g class="hot" tabindex="0" role="button" aria-label="Resonator 3" data-k="r3"><rect x="85.0" y="21.372" width="76.074" height="5.422" fill="transparent"/><rect x="85.0" y="22.572" width="37.681" height="3.022" fill="url(#gcu)"/><rect x="122.681" y="22.788" width="38.393" height="2.589" fill="url(#gcu)"/></g><g class="hot" tabindex="0" role="button" aria-label="Output feed" data-k="fout"><rect x="122.681" y="24.557000000000002" width="47.319" height="5.42" fill="transparent"/><rect x="122.681" y="25.972" width="38.403" height="2.589" fill="url(#gcu)"/><rect x="161.074" y="25.757" width="8.926" height="3.02" fill="url(#gcu)"/></g><g class="hot" tabindex="0" role="button" aria-label="Input connector" data-k="j1"><rect x="-6" y="5.53" width="6.2" height="6.4" rx=".5" fill="url(#gau)"/><rect x="-8.6" y="7.13" width="2.8" height="3.2" rx=".4" fill="#8a7436"/><rect x="0.0" y="7.983" width="5.08" height="1.5" fill="url(#gau)"/><rect x="0.0" y="12.233" width="5.08" height="1.5" fill="url(#gau)"/><rect x="0.0" y="3.733" width="5.08" height="1.5" fill="url(#gau)"/><circle cx="2.5" cy="4.483" r=".4" fill="#c9a85a"/><circle cx="2.5" cy="4.483" r=".2" fill="#0d1a14"/><circle cx="2.5" cy="12.983" r=".4" fill="#c9a85a"/><circle cx="2.5" cy="12.983" r=".2" fill="#0d1a14"/><circle cx="4.3" cy="4.483" r=".4" fill="#c9a85a"/><circle cx="4.3" cy="4.483" r=".2" fill="#0d1a14"/><circle cx="4.3" cy="12.983" r=".4" fill="#c9a85a"/><circle cx="4.3" cy="12.983" r=".2" fill="#0d1a14"/></g><g class="hot" tabindex="0" role="button" aria-label="Output connector" data-k="j2"><rect x="169.8" y="24.07" width="6.2" height="6.4" rx=".5" fill="url(#gau)"/><rect x="175.8" y="25.67" width="2.8" height="3.2" rx=".4" fill="#8a7436"/><rect x="164.92" y="26.517" width="5.08" height="1.5" fill="url(#gau)"/><rect x="164.92" y="22.267" width="5.08" height="1.5" fill="url(#gau)"/><rect x="164.92" y="30.767" width="5.08" height="1.5" fill="url(#gau)"/><circle cx="165.7" cy="23.017" r=".4" fill="#c9a85a"/><circle cx="165.7" cy="23.017" r=".2" fill="#0d1a14"/><circle cx="165.7" cy="31.517" r=".4" fill="#c9a85a"/><circle cx="165.7" cy="31.517" r=".2" fill="#0d1a14"/><circle cx="167.5" cy="23.017" r=".4" fill="#c9a85a"/><circle cx="167.5" cy="23.017" r=".2" fill="#0d1a14"/><circle cx="167.5" cy="31.517" r=".4" fill="#c9a85a"/><circle cx="167.5" cy="31.517" r=".2" fill="#0d1a14"/></g></g><g id="pback" style="display:none"><rect x=".5" y=".5" width="169" height="35" rx=".4" fill="url(#gcu)"/><circle cx="2.5" cy="4.483" r=".4" fill="#c9a85a"/><circle cx="2.5" cy="4.483" r=".2" fill="#0d1a14"/><circle cx="2.5" cy="12.983" r=".4" fill="#c9a85a"/><circle cx="2.5" cy="12.983" r=".2" fill="#0d1a14"/><circle cx="4.3" cy="4.483" r=".4" fill="#c9a85a"/><circle cx="4.3" cy="4.483" r=".2" fill="#0d1a14"/><circle cx="4.3" cy="12.983" r=".4" fill="#c9a85a"/><circle cx="4.3" cy="12.983" r=".2" fill="#0d1a14"/><circle cx="165.7" cy="23.017" r=".4" fill="#c9a85a"/><circle cx="165.7" cy="23.017" r=".2" fill="#0d1a14"/><circle cx="165.7" cy="31.517" r=".4" fill="#c9a85a"/><circle cx="165.7" cy="31.517" r=".2" fill="#0d1a14"/><circle cx="167.5" cy="23.017" r=".4" fill="#c9a85a"/><circle cx="167.5" cy="23.017" r=".2" fill="#0d1a14"/><circle cx="167.5" cy="31.517" r=".4" fill="#c9a85a"/><circle cx="167.5" cy="31.517" r=".2" fill="#0d1a14"/></g>
-<text x="-9" y="-2" font-size="4.2">RF in</text><text x="179" y="41.5" font-size="4.2" text-anchor="end">RF out</text>
-</svg>
-<div class="seg"><button id="ltop" type="button" aria-pressed="true">Top copper</button><button id="lbot" type="button" aria-pressed="false">Ground plane</button></div>
-<div id="pinfo"><b>Hover or tap a part of the board.</b><span>Drawn to scale from the V1 Gerbers: 170 × 36 mm, 2 layers.</span></div>
-</figure>
+<figure class="fig show" id="show" tabindex="0" aria-roledescription="carousel" aria-label="Renders of the filter board"><div class="strip"><img src="img/board-1.webp" width="1600" height="1200" alt="ADS-B filter board seen at an angle" data-cap="The whole board: 170 × 36 mm, 2 layers, 1.6 mm thick."><img src="img/board-2.webp" width="1600" height="1200" alt="Top side of the board, with five overlapping copper strips stepping down from left to right" data-cap="Top side. RF enters at J1 on the left, couples through three resonators and leaves at J2." loading="lazy"><img src="img/board-3.webp" width="1600" height="1200" alt="Back side of the board, covered by a single ground plane" data-cap="Back side. Solid ground plane under the whole filter." loading="lazy"><img src="img/board-4.webp" width="1600" height="1200" alt="Close-up of the three connector pads marked J1" data-cap="J1, the SMA edge connector footprint, with ground vias in the outer pads." loading="lazy"><img src="img/board-5.webp" width="1600" height="1200" alt="Close-up of the gaps between the copper resonators" data-cap="The gap between lines sets the coupling. The input feed runs 0.6 mm from the first resonator." loading="lazy"></div><figcaption aria-live="polite">The whole board: 170 × 36 mm, 2 layers, 1.6 mm thick.</figcaption><div class="ctrl"><button type="button" id="prev">Previous</button><span id="count">1 of 5</span><button type="button" id="next">Next</button></div></figure>
 </article>
 <article class="panel">
 <div class="txt">
@@ -174,8 +161,8 @@ footer .links{font-size:19px;margin:22px 0 48px;max-width:none}.end{color:var(--
 <p>This is the geometry from my HFSS project: 35 µm inner wire, 12 µm shield wire at 45 µm radius, 35 µm signal pads and 70 µm ground pads.</p><dl class="stats"><div><dt>published insertion loss to match</dt><dd>&lt; 1.5 dB</dd></div><div><dt>published return loss to match, up to 155 GHz</dt><dd>&gt; 10 dB</dd></div></dl><details class="tools"><summary>Tools I used</summary><ul><li>Ansys HFSS for full-wave simulation</li><li>Modal network solve with a 110–170 GHz sweep</li></ul></details>
 </div>
 <figure class="fig">
-<div id="v3"><img src="interconnect.png" width="1200" height="900" alt="3D model of the interconnect: a copper arch wrapped in a two-strand helical shield, landing on gold pads on a silicon block"></div>
-<figcaption><span id="v3m">Drag to rotate.</span> Copper is the printed conductor and shield, gold the pads and rings, grey the silicon.</figcaption>
+<div id="v3"><img src="interconnect.png" width="1200" height="900" alt="3D model of the interconnect: an arched conductor wrapped in a two-strand helical shield, landing on metal pads on a silicon block"></div>
+<figcaption><span id="v3m">Drag to rotate.</span> The thick arch is the signal conductor and the thin wires are the shield. Both land on pads on silicon.</figcaption>
 </figure>
 </article>
 </div></section>
@@ -302,24 +289,24 @@ function draw(){
   const r=devicePixelRatio||1;cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,W,H);
   cx.font='500 14px Archivo,sans-serif';cx.textBaseline="alphabetic";
   // passband
-  cx.fillStyle="rgba(239,198,90,"+(.16+.16*mix)+")";cx.fillRect(X(1063),18,Math.max(4,X(1117)-X(1063)),base()-18);
+  cx.fillStyle="rgba(255,255,255,"+(.16+.16*mix)+")";cx.fillRect(X(1063),18,Math.max(4,X(1117)-X(1063)),base()-18);
   // frequency axis
-  cx.fillStyle="#b3cfc3";cx.strokeStyle="rgba(179,207,195,.35)";cx.lineWidth=1;
+  cx.fillStyle="#b8b8b8";cx.strokeStyle="rgba(184,184,184,.35)";cx.lineWidth=1;
   cx.beginPath();cx.moveTo(0,base()+.5);cx.lineTo(W,base()+.5);cx.stroke();
   for(const f of W<600?[400,800,1200]:[200,400,600,800,1000,1200,1400,1600]){cx.textAlign="center";cx.fillText(f+(f===(W<600?1200:1600)?" MHz":""),X(f),H-9)}
   // ghost of the unfiltered trace
-  if(mix>0){cx.beginPath();for(let i=0;i<N;i++)cx[i?"lineTo":"moveTo"](X(start+i),Y(D[i]));cx.strokeStyle="rgba(179,207,195,"+.38*mix+")";cx.lineWidth=1;cx.stroke()}
+  if(mix>0){cx.beginPath();for(let i=0;i<N;i++)cx[i?"lineTo":"moveTo"](X(start+i),Y(D[i]));cx.strokeStyle="rgba(184,184,184,"+.38*mix+")";cx.lineWidth=1;cx.stroke()}
   // trace
   cx.beginPath();cx.moveTo(0,base());for(let i=0;i<N;i++)cx.lineTo(X(start+i),Y(lvl(i)));cx.lineTo(W,base());cx.closePath();
-  cx.fillStyle="rgba(238,245,240,.13)";cx.fill();
-  cx.beginPath();for(let i=0;i<N;i++)cx[i?"lineTo":"moveTo"](X(start+i),Y(lvl(i)));cx.strokeStyle="#eef5f0";cx.lineWidth=W<600?1:1.5;cx.lineJoin="round";cx.stroke();
+  cx.fillStyle="rgba(255,255,255,.13)";cx.fill();
+  cx.beginPath();for(let i=0;i<N;i++)cx[i?"lineTo":"moveTo"](X(start+i),Y(lvl(i)));cx.strokeStyle="#fff";cx.lineWidth=W<600?1:1.5;cx.lineJoin="round";cx.stroke();
   // labels on the loud signals, fading as the filter removes them
-  cx.fillStyle="#eef5f0";cx.globalAlpha=1-mix;
+  cx.fillStyle="#fff";cx.globalAlpha=1-mix;
   for(const [f,t] of tags){if(W<600&&(t==="TV"||t==="Cellular"))continue;let k=f-start;for(let j=k-3;j<=k+3;j++)if(D[j]>D[k])k=j;
     cx.textAlign=f<200?"left":t==="TV"?"right":"center";cx.fillText(t,X(start+k)+(f<200?7:t==="TV"?-7:0),Y(D[k])-(t==="TV"||f<200?-5:8))}
-  cx.globalAlpha=1;cx.fillStyle="#efc65a";cx.textAlign="left";cx.font='600 15px Archivo,sans-serif';
+  cx.globalAlpha=1;cx.fillStyle="#fff";cx.textAlign="left";cx.font='600 15px Archivo,sans-serif';
   cx.fillText("1090 MHz",X(1117)+8,32);cx.font='500 14px Archivo,sans-serif';cx.fillText("aircraft",X(1117)+8,50);
-  if(hov!==null){const x=X(start+hov),y=Y(lvl(hov));cx.strokeStyle="#efc65a";cx.beginPath();cx.moveTo(x,18);cx.lineTo(x,base());cx.stroke();cx.beginPath();cx.arc(x,y,4.5,0,7);cx.fill()}
+  if(hov!==null){const x=X(start+hov),y=Y(lvl(hov));cx.strokeStyle="#fff";cx.beginPath();cx.moveTo(x,18);cx.lineTo(x,base());cx.stroke();cx.beginPath();cx.arc(x,y,4.5,0,7);cx.fill()}
 }
 function say(){
   const on=goal===1;
@@ -352,22 +339,13 @@ zo.addEventListener("input",upd);upd();
 </script>
 <script>
 {
-const I={fin:["Input feed","3.0 mm microstrip from the SMA. Its last 38 mm runs beside resonator 1 across a 0.6 mm gap, which couples the signal in."],
-r1:["Resonator 1","A 76 mm half-wave line. The first half couples to the input feed, the second half to resonator 2."],
-r2:["Resonator 2","A 75 mm half-wave line in the middle, 3.1 mm from each neighbour. This looser coupling sets the filter's bandwidth."],
-r3:["Resonator 3","A 76 mm half-wave line, mirror of resonator 1. It couples to resonator 2 and hands off to the output feed."],
-fout:["Output feed","Picks the filtered signal off resonator 3 across a 0.6 mm gap and carries it to the output SMA."],
-j1:["Input connector","Edge-launch SMA. Four 0.4 mm vias tie its ground pads to the ground plane on the back."],
-j2:["Output connector","Edge-launch SMA to the RTL-SDR. Four 0.4 mm vias tie its ground pads to the ground plane on the back."],
-back:["Ground plane","Solid copper pour across the whole back side. It is the return path that makes the top traces microstrip lines."]};
-const svg=document.getElementById("pcb"),info=document.getElementById("pinfo"),hot=[...svg.querySelectorAll(".hot")];
-const show=k=>{info.replaceChildren(Object.assign(document.createElement("b"),{textContent:I[k][0]}),Object.assign(document.createElement("span"),{textContent:I[k][1]}))};
-const sel=k=>{svg.classList.add("has-sel");hot.forEach(g=>g.classList.toggle("sel",g.dataset.k===k));show(k)};
-hot.forEach(g=>{["pointerenter","click","focus"].forEach(e=>g.addEventListener(e,()=>sel(g.dataset.k)))});
-const lt=document.getElementById("ltop"),lb=document.getElementById("lbot");
-const layer=b=>{document.getElementById("ptop").style.display=b?"none":"";document.getElementById("pback").style.display=b?"":"none";lt.setAttribute("aria-pressed",!b);lb.setAttribute("aria-pressed",b);
-svg.classList.remove("has-sel");hot.forEach(g=>g.classList.remove("sel"));if(b)show("back");else info.innerHTML="<b>Hover or tap a part of the board.</b><span>Drawn to scale from the V1 Gerbers: 170 × 36 mm, 2 layers.</span>"};
-lt.addEventListener("click",()=>layer(false));lb.addEventListener("click",()=>layer(true));
+const box=document.getElementById("show"),st=box.querySelector(".strip"),im=[...st.children],cap=box.querySelector("figcaption"),cnt=document.getElementById("count");
+let n=0;
+const mark=i=>{if(i===n)return;n=i;cap.textContent=im[i].dataset.cap;cnt.textContent=`${i+1} of ${im.length}`};
+const go=d=>{const i=(n+d+im.length)%im.length,far=Math.abs(i-n)>1;st.scrollTo({left:i*st.clientWidth,behavior:far||matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"})};
+st.addEventListener("scroll",()=>mark(Math.round(st.scrollLeft/st.clientWidth)),{passive:true});
+document.getElementById("prev").addEventListener("click",()=>go(-1));document.getElementById("next").addEventListener("click",()=>go(1));
+box.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(e.key==="ArrowLeft"?-1:1)}});
 }
 </script>
 <script>
